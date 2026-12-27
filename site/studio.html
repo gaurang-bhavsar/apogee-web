@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apogee · Reading studio</title>
+    <link rel="icon" href="assets/orb.png" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./"
+          ><img src="assets/orb.png" width="38" height="38" alt="" />apogee</a
+        >
+        <nav>
+          <a href="extension.html">Browser extension ↗</a
+          ><a href="https://github.com/gaurang-bhavsar/apogee-web">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small><i></i> READING STUDIO</small>
+          <h1>Find the <em>essentials.</em></h1>
+          <p>Summarize a source, then ask questions about what you read.</p>
+        </div>
+        <svg viewBox="0 0 300 142" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <ellipse
+              cx="148"
+              cy="71"
+              rx="145"
+              ry="43"
+              transform="rotate(-17 148 71)"
+            />
+            <ellipse
+              cx="148"
+              cy="71"
+              rx="112"
+              ry="35"
+              transform="rotate(-17 148 71)"
+            />
+            <ellipse
+              cx="148"
+              cy="71"
+              rx="80"
+              ry="27"
+              transform="rotate(-17 148 71)"
+            />
+          </g>
+          <circle cx="238" cy="22" r="7" />
+          <circle cx="46" cy="111" r="4" />
+          <image href="assets/orb.png" x="104" y="26" height="90" width="90" />
+        </svg>
+      </div>
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2>Source</h2>
+            <button id="sample" class="link">Try an example ↗</button>
+          </div>
+          <div id="tabs">
+            <button data-tab="text" aria-pressed="true">Paste text</button
+            ><button data-tab="url" aria-pressed="false">Article URL</button
+            ><button data-tab="pdf" aria-pressed="false">Upload PDF</button>
+          </div>
+          <div class="input" id="text">
+            <textarea
+              id="paste"
+              aria-label="Source text"
+              placeholder="Paste your article, notes, or any text here…"
+              maxlength="120001"
+            ></textarea>
+            <div class="row">
+              <span id="words">0 words</span
+              ><button id="clear" class="link">Clear</button>
+            </div>
+          </div>
+          <div class="input" id="url" hidden>
+            <label for="address">Public article link</label
+            ><input
+              type="url"
+              id="address"
+              placeholder="https://example.com/article"
+            />
+            <p>
+              The server fetches this URL. For paywalls or pages requiring
+              JavaScript, paste the article instead.
+            </p>
+          </div>
+          <div class="input" id="pdf" hidden>
+            <label for="file">Choose a text-based PDF</label
+            ><input id="file" type="file" accept="application/pdf,.pdf" />
+            <p>Up to 15 MB and 100 pages. Scanned images require OCR first.</p>
+          </div>
+          <div class="row controls">
+            <label for="length">Summary length</label
+            ><select id="length">
+              <option value="3">Short</option>
+              <option value="5" selected>Standard</option>
+              <option value="8">Detailed</option>
+            </select>
+          </div>
+          <button id="go" class="primary">Summarize <span>→</span></button>
+          <p id="state" role="status">
+            On-device AI · First use downloads a model from Hugging Face.
+          </p>
+        </section>
+        <section id="result">
+          <div class="row">
+            <h2>Summary</h2>
+            <div id="tools" hidden>
+              <button class="link" id="copy">Copy</button
+              ><button class="link" id="download">Download ↓</button>
+            </div>
+          </div>
+          <div id="empty">
+            <div class="paper"><b></b><b></b><b></b><b></b></div>
+            <h3>Your summary will appear here</h3>
+            <p>Add a source or try the example to get started.</p>
+          </div>
+          <div id="output" hidden>
+            <p id="meta"></p>
+            <ul id="points"></ul>
+            <details>
+              <summary>View source sentences</summary>
+              <ol id="source"></ol>
+            </details>
+            <h3>Ask about the source</h3>
+            <form>
+              <input
+                id="question"
+                aria-label="Question"
+                required
+                maxlength="300"
+                placeholder="What did the study find?"
+              /><button class="primary">Ask ↑</button>
+            </form>
+            <div id="answers" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Text and PDFs stay in this browser. Summaries and answers quote your
+        source.
+        <a href="https://github.com/darshi1337/apogee">Based on Apogee ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
