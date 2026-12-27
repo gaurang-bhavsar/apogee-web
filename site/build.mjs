@@ -68,7 +68,4 @@ copy("onnx-LICENSE.txt", "dist/vendor/onnx-LICENSE.txt");
 copy("LICENSE", "dist/LICENSE.txt");
 copy("node_modules/gsap/dist/gsap.min.js", "dist/vendor/gsap.min.js");
 copy("orbit.js", "dist/orbit.js");
-copy("speech-worker.js", "dist/speech-worker.js");
 copy("reader.js", "dist/reader.js");
-copy("node_modules/kokoro-js/dist/kokoro.web.js", "dist/vendor/kokoro.js");
-copy("node_modules/kokoro-js/LICENSE", "dist/vendor/kokoro-LICENSE.txt");

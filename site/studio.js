@@ -1,5 +1,5 @@
 import { wikipediaText } from "./wikipedia.js";
-import { stopReading } from "./reader.js";
+import { stopReading, setSummary } from "./reader.js";
 import { prepareSource, pick, summarySize } from "./rank.js";
 import { excerpts, highlights } from "./paper.js";
 const $ = (id) => document.getElementById(id);
@@ -30,7 +30,7 @@ function lock(value) {
     .querySelector("main")
     .querySelectorAll("button,textarea,input,select")
     .forEach((el) => {
-      if (!el.closest("#reader") && el.id !== "read-aloud") el.disabled = value;
+      if (!el.closest("#reader")) el.disabled = value;
     });
 }
 function reset() {
@@ -243,7 +243,7 @@ sourceDetails.ontoggle = () => {
 };
 function render(selected, label, original) {
   $("points").classList.remove("analyzed");
-  stopReading();
+  setSummary(selected.map((i) => lines[i]));
   summary = selected.map((i) => "• " + lines[i]).join("\n\n");
   $("points").replaceChildren();
   for (const i of selected) quote($("points"), "li", i);

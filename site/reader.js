@@ -1,146 +1,206 @@
-const button = document.querySelector("#read-aloud");
-const panel = document.querySelector("#reader");
-const voice = document.querySelector("#speech-voice");
-const speed = document.querySelector("#speech-rate");
-const message = document.querySelector("#speech-status");
-const points = document.querySelector("#points");
-let session;
-let devices = [];
-function refresh() {
-  const previous = voice.value;
-  devices =
-    window.speechSynthesis?.getVoices().filter((v) => v.localService) ?? [];
-  voice.querySelectorAll("[data-device]").forEach((o) => o.remove());
-  for (const v of devices) {
-    const option = new Option(v.name + " · Device", "device:" + v.voiceURI);
-    option.dataset.device = "";
-    voice.add(option);
-  }
-  if ([...voice.options].some((o) => o.value === previous))
-    voice.value = previous;
-}
-refresh();
-window.speechSynthesis?.addEventListener("voiceschanged", refresh);
+const $ = (id) => document.getElementById(id);
+const synth = window.speechSynthesis;
+const rates = [1, 1.25, 1.5, 2, 0.8];
+let rate = 1,
+  lines = [],
+  words = [],
+  position = 0,
+  active,
+  timer,
+  waiting;
+const bars = $("bars");
+const button = $("read-aloud");
+const seek = $("seek");
 
-export function stopReading() {
-  const active = session;
-  session = null;
-  if (active) {
-    clearTimeout(active.timer);
-    active.worker?.terminate();
-    active.context?.close();
-    if (active.device) window.speechSynthesis.cancel();
+// A text-derived waveform. Each bar covers a portion of the summary.
+function waveform() {
+  const count = Math.max(16, Math.round(bars.clientWidth / 7));
+  if (count === bars.childElementCount) return;
+  bars.replaceChildren();
+  for (let i = 0; i < count; i++) {
+    const bar = document.createElement("i");
+    const weight = words[Math.floor((i * words.length) / count)]?.length || 3;
+    bar.style.height =
+      Math.min(38, 10 + weight * 2 + 7 * Math.sin(i * 1.7) ** 2) + "px";
+    bars.append(bar);
   }
-  points.querySelector(".reading")?.classList.remove("reading");
-  button.textContent = "Read aloud";
-  button.setAttribute("aria-pressed", "false");
-  message.textContent = "";
-  panel.hidden = true;
+  paint();
 }
-function start(index = 0) {
-  const items = [...points.children];
-  if (!items.length) return;
-  const device = devices.find((v) => "device:" + v.voiceURI === voice.value);
-  const current = { index, device };
-  session = current;
-  const rate = Number(speed.value);
-  button.textContent = "Stop reading";
-  button.setAttribute("aria-pressed", "true");
-  panel.hidden = false;
-  const text = (i) => items[i].firstChild.textContent.trim();
-  function highlight(i) {
-    current.index = i;
-    points.querySelector(".reading")?.classList.remove("reading");
-    items[i].classList.add("reading");
-    message.textContent = i + 1 + " of " + items.length;
+new ResizeObserver(waveform).observe(bars);
+
+function paint() {
+  const percent = position / Math.max(1, words.length);
+  seek.value = position;
+  seek.setAttribute("aria-valuetext", Math.round(percent * 100) + "% read");
+  const current = Math.floor(percent * bars.childElementCount);
+  for (const [i, bar] of Array.from(bars.children).entries()) {
+    bar.classList.toggle("played", i < current);
+    bar.classList.toggle(
+      "current",
+      i === current && (active != null || position > 0),
+    );
   }
-  function fail() {
-    if (session !== current) return;
-    stopReading();
-    panel.hidden = false;
-    message.textContent = devices.length
-      ? "Try another voice."
-      : "Voice unavailable. Check your connection.";
+  const label = active
+    ? "Pause"
+    : position === words.length
+      ? "Replay"
+      : position
+        ? "Resume"
+        : "Read aloud";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  $("reader").toggleAttribute("data-playing", !!active);
+  const line = words[position]?.line;
+  for (const [i, item] of Array.from($("points").children).entries())
+    item.classList.toggle("reading", i === line && (!!active || position > 0));
+}
+function cancel() {
+  clearTimeout(waiting);
+  clearInterval(timer);
+  const wasPlaying = active;
+  active = null;
+  if (wasPlaying) synth.cancel();
+}
+export function stopReading() {
+  cancel();
+  position = 0;
+  resumeAfterSeek = false;
+  $("speech-status").textContent = "";
+  paint();
+}
+export function setSummary(text) {
+  stopReading();
+  lines = text;
+  words = lines.flatMap((line, i) =>
+    Array.from(line.matchAll(/\S+/gu), (m) => ({
+      line: i,
+      index: m.index,
+      length: m[0].length,
+    })),
+  );
+  seek.max = words.length;
+  bars.replaceChildren();
+  waveform();
+}
+function localVoice() {
+  const voices = synth?.getVoices().filter((v) => v.localService) ?? [];
+  const english = voices.filter((v) => /^en\b/i.test(v.lang));
+  return (
+    english.find((v) => /enhanced|premium|natural/i.test(v.name)) ??
+    english.find((v) => v.default) ??
+    english[0] ??
+    voices.find((v) => v.default) ??
+    voices[0]
+  );
+}
+function play() {
+  cancel();
+  if (!words.length) return;
+  if (position >= words.length) position = 0;
+  const voice = localVoice();
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    $("speech-status").textContent =
+      "No local voice available. Enable a voice in your device’s speech settings.";
+    paint();
+    return;
   }
-  function readDevice(i) {
-    if (session !== current) return;
-    if (i === items.length) return stopReading();
-    const speech = new SpeechSynthesisUtterance(text(i));
-    speech.rate = rate;
-    speech.voice = device;
-    speech.onend = () => readDevice(i + 1);
-    speech.onerror = fail;
-    highlight(i);
-    window.speechSynthesis.speak(speech);
-  }
+  $("speech-status").textContent = "";
+  const start = position;
+  const { line, index } = words[start];
+  let next = start + 1;
+  while (words[next]?.line === line) next++;
+  const speech = new SpeechSynthesisUtterance(lines[line].slice(index));
+  speech.voice = voice;
+  speech.lang = voice.lang;
+  speech.rate = rate;
+  active = speech;
+  paint();
+  const fail = () => {
+    if (active !== speech) return;
+    cancel();
+    paint();
+    $("speech-status").textContent =
+      "Couldn’t start the device voice. Try again.";
+  };
+  waiting = setTimeout(fail, 8000);
+  speech.onstart = () => {
+    if (active !== speech) return;
+    clearTimeout(waiting);
+    // Some local engines only report sentence boundaries.
+    timer = setInterval(
+      () => {
+        if (position + 1 < next) {
+          position++;
+          paint();
+        }
+      },
+      60000 / (155 * rate),
+    );
+  };
+  speech.onboundary = (e) => {
+    if (active !== speech || e.name !== "word") return;
+    clearInterval(timer);
+    position = start;
+    while (
+      position + 1 < next &&
+      words[position + 1].index <= index + e.charIndex
+    )
+      position++;
+    paint();
+  };
+  speech.onend = () => {
+    if (active !== speech) return;
+    active = null;
+    clearInterval(timer);
+    clearTimeout(waiting);
+    position = next;
+    if (next < words.length) play();
+    else paint();
+  };
+  speech.onerror = fail;
   try {
-    if (device) return readDevice(index);
-    message.textContent = "Loading voice…";
-    const context = (current.context = new AudioContext());
-    context.resume().catch(fail);
-    const worker = (current.worker = new Worker("./speech-worker.js", {
-      type: "module",
-    }));
-    worker.onerror = fail;
-    // Generate one sentence ahead so playback can start before the full summary is ready.
-    let playing = false,
-      ready;
-    function request(i) {
-      if (i >= items.length) return;
-      current.timer = setTimeout(fail, 120000);
-      worker.postMessage({
-        index: i,
-        text: text(i),
-        voice: voice.value,
-        speed: rate,
-      });
-    }
-    function play() {
-      if (session !== current || playing || !ready) return;
-      const { audio, sampling_rate, index: i } = ready;
-      ready = null;
-      playing = true;
-      const buffer = context.createBuffer(1, audio.length, sampling_rate);
-      buffer.copyToChannel(audio, 0);
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(context.destination);
-      source.onended = () => {
-        if (session !== current) return;
-        if (i + 1 === items.length) return stopReading();
-        playing = false;
-        if (!ready) message.textContent = "Preparing next sentence…";
-        play();
-      };
-      highlight(i);
-      source.start();
-      request(i + 1);
-    }
-    worker.onmessage = ({ data }) => {
-      if (session !== current) return;
-      clearTimeout(current.timer);
-      if (data.percent !== undefined) {
-        current.timer = setTimeout(fail, 120000);
-        message.textContent =
-          data.percent < 100
-            ? "Loading voice · " + data.percent + "%"
-            : "Preparing audio…";
-        return;
-      }
-      if (!data.audio?.length) return fail();
-      ready = data;
-      play();
-    };
-    request(index);
+    synth.speak(speech);
   } catch {
     fail();
   }
 }
-button.onclick = () => (session ? stopReading() : start());
-voice.onchange = speed.onchange = () => {
-  if (!session) return;
-  const index = session.index;
-  stopReading();
-  start(index);
+// Resume at the current word even on mobile engines that cancel on pause.
+button.onclick = () => {
+  if (active) {
+    cancel();
+    paint();
+    button.title = "Resume";
+    button.setAttribute("aria-label", "Resume");
+  } else play();
+};
+$("restart").onclick = () => {
+  position = 0;
+  play();
+};
+$("speech-rate").onclick = () => {
+  rate = rates[(rates.indexOf(rate) + 1) % rates.length];
+  $("speech-rate").textContent = rate + "×";
+  $("speech-rate").setAttribute(
+    "aria-label",
+    "Reading speed, " + rate + " times",
+  );
+  if (active) play();
+};
+let resumeAfterSeek = false;
+synth?.addEventListener?.("voiceschanged", () => {
+  if (localVoice() && $("speech-status").textContent.startsWith("No local"))
+    $("speech-status").textContent = "";
+});
+seek.oninput = () => {
+  if (active) {
+    resumeAfterSeek = true;
+    cancel();
+  }
+  position = Number(seek.value);
+  paint();
+};
+seek.onchange = () => {
+  if (resumeAfterSeek && position < words.length) play();
+  resumeAfterSeek = false;
 };
 window.addEventListener("pagehide", stopReading);

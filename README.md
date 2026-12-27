@@ -16,7 +16,7 @@ Open [the local studio](http://127.0.0.1:4174/). **Another summary** rotates cur
 - The browser downloads [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) from Hugging Face on first use. Transformers.js embeds English sentences locally. The app selects central, diverse sentences and finds relevant passages for questions. Answers quote text verbatim and may include irrelevant passages. If the model is unavailable, the interface labels keyword-based results.
 - Text and PDF contents stay in the browser. Standard Wikipedia links use Wikipedia’s public text API first. Other URLs and fallback requests go to the app's server, which fetches public HTML or plain text using HTTPS over IPv4. Avoid sensitive links. Paywalls, bot protection, and JavaScript-only sites may prevent extraction.
 
-**Read aloud** plays the selected sentences and highlights each one. Choose an English [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) voice or an installed device voice and adjust the speed. The first neural playback downloads a model and can take a minute. No speech API key is needed.
+**Read aloud** uses an installed device voice. Play, pause, restart, change speed or seek with the waveform. If no local voice is available, install one in your device’s speech settings.
 
 ## Verify the web app
 

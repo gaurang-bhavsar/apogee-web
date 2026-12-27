@@ -954,44 +954,139 @@ body:has(#diff[open]) {
   }
 }
 .row:has(#tools),
-#tools:not([hidden]),
-#reader:not([hidden]) {
+#tools:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-}
-#read-aloud {
-  min-width: 7.6em;
 }
 #tools button {
   min-height: 40px;
 }
 #reader {
-  background: var(--soft);
-  padding: 10px;
-  gap: 8px;
-  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 20px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(112deg, #153e40, #112a2e 72%);
+  color: #e4fff6;
+  box-shadow: inset 0 0 0 1px #ffffff16;
+}
+#reader button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+#reader button:hover {
+  background-color: #ffffff15;
+}
+#reader #read-aloud {
+  background: #a0f4d7;
+  color: #0c3833;
+}
+#reader #read-aloud:hover {
+  background: #d4ffef;
+}
+#reader #speech-rate {
   font-size: 13px;
-  margin-block: 10px;
+  font-variant-numeric: tabular-nums;
+  width: 46px;
+  border-radius: 12px;
+  background: #ffffff10;
 }
-#reader select {
+#reader :focus-visible {
+  outline: 2px solid #bffff0;
+  outline-offset: 2px;
+}
+#reader[data-playing] .play,
+#reader:not([data-playing]) .pause {
+  display: none;
+}
+.wave {
+  position: relative;
+  flex: 1;
   min-width: 0;
-  max-width: 100%;
-  min-height: 40px;
+  height: 44px;
+  margin-inline: 6px;
 }
-#speech-voice {
-  flex: 1 1 120px;
-  width: 120px;
+#bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
 }
-#speech-status {
-  flex-basis: 100%;
-  line-height: 1.4;
+#bars i {
+  flex: 1;
+  border-radius: 10px;
+  background: #688f8c;
+}
+#bars .played {
+  background: #95f5d3;
+}
+#bars .current {
+  background: #ffb18c;
+  box-shadow: 0 0 9px #ff996566;
+}
+#seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.wave:has(:focus-visible) {
+  outline: 2px solid #bffff0;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+#speech-status:not(:empty) {
+  margin: -8px 0 12px;
+  font-size: 14px;
   color: var(--link);
 }
+@media (max-width: 520px) {
+  #reader {
+    gap: 0;
+    padding: 8px;
+    border-radius: 16px;
+  }
+  #bars {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #reader button {
+    transition:
+      transform 0.15s,
+      background-color 0.15s;
+  }
+  #reader button:active {
+    transform: scale(0.93);
+  }
+  #bars i {
+    transition: background-color 0.16s;
+  }
+  #reader[data-playing] .current {
+    animation: pulse-bar 0.55s ease-in-out infinite alternate;
+  }
+  @keyframes pulse-bar {
+    to {
+      transform: scaleY(1.22);
+    }
+  }
+}
 #points li.reading {
-  background: var(--kept);
+  background: #5abe9e26;
   border-radius: 6px;
-  box-shadow: 0 0 0 4px var(--kept);
+  box-shadow: 0 0 0 4px #5abe9e26;
 }
 #changes > div,
 #source li {

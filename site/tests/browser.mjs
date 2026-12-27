@@ -71,22 +71,94 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await page.isVisible("#diff"), false);
   }
-  // Avoid a model download in CI. Exercise playback through the real audio context.
-  await page.route("**/speech-worker.js", (r) =>
-    r.fulfill({
-      contentType: "text/javascript",
-      body: "self.onmessage=({data})=>self.postMessage({audio:new Float32Array(240000),sampling_rate:24000,index:data.index})",
+  // Use a controllable device voice so CI can check playback without OS audio.
+  await page.addInitScript(() => {
+    const speech = {
+      voices: [
+        { name: "Cloud", lang: "en-US", default: true, localService: false },
+      ],
+      getVoices() {
+        return this.voices;
+      },
+      speak(u) {
+        this.current = u;
+        u.onstart();
+      },
+      cancel() {
+        this.old = this.current;
+        this.current = null;
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: speech });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: class {
+        constructor(text) {
+          this.text = text;
+        }
+      },
+    });
+  });
+  await page.reload();
+  await page.click("#read-aloud");
+  assert.match(await page.innerText("#speech-status"), /No local voice/);
+  assert(await page.evaluate(() => !speechSynthesis.current));
+  await page.evaluate(() =>
+    speechSynthesis.voices.push({
+      name: "Device",
+      lang: "en-US",
+      localService: true,
     }),
   );
   await page.press("#read-aloud", "Enter");
-  await page.waitForSelector("#points li.reading");
-  await page.selectOption("#speech-rate", "1.15");
-  await page.waitForSelector("#points li.reading");
+  assert.equal(
+    await page.evaluate(() => speechSynthesis.current.voice.name),
+    "Device",
+  );
+  const sentence = await page.evaluate(() => speechSynthesis.current.text);
+  assert.equal(
+    sentence,
+    await page
+      .locator("#points li")
+      .first()
+      .evaluate((e) => e.firstChild.textContent.trim()),
+  );
+  await page.evaluate(() =>
+    speechSynthesis.current.onboundary({
+      name: "word",
+      charIndex: speechSynthesis.current.text.indexOf(" ") + 1,
+    }),
+  );
+  const offset = Number(await page.inputValue("#seek"));
+  assert(offset > 0);
   await page.click("#read-aloud");
-  assert(await page.isHidden("#reader"));
+  assert.equal(await page.getAttribute("#read-aloud", "aria-label"), "Resume");
+  await page.click("#read-aloud");
+  assert.equal(
+    await page.evaluate(() => speechSynthesis.current.text),
+    sentence.slice(sentence.indexOf(" ") + 1),
+  );
+  await page.evaluate(() => speechSynthesis.old.onend());
+  assert.equal(await page.getAttribute("#read-aloud", "aria-label"), "Pause");
+  await page.click("#speech-rate");
+  assert.equal(await page.evaluate(() => speechSynthesis.current.rate), 1.25);
+  await page.press("#seek", "ArrowRight");
+  assert.equal(Number(await page.inputValue("#seek")), offset + 1);
+  await page.click("#restart");
+  assert.equal(
+    await page.evaluate(() => speechSynthesis.current.text),
+    sentence,
+  );
+  await page.evaluate(() => {
+    while (speechSynthesis.current) {
+      const u = speechSynthesis.current;
+      speechSynthesis.current = null;
+      u.onend();
+    }
+  });
+  assert.equal(await page.getAttribute("#read-aloud", "aria-label"), "Replay");
   await page.click("#read-aloud");
   await page.click("#go");
-  assert(await page.isHidden("#reader"));
+  assert.equal(await page.inputValue("#seek"), "0");
   assert.equal(await page.locator(".reading").count(), 0);
   const first = await page.innerText("#points");
   assert(first);
