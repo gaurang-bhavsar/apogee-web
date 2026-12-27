@@ -14,7 +14,9 @@ Open [the local studio](http://127.0.0.1:4174/). **Another summary** rotates cur
 
 - Paste text, enter a public HTTPS article URL, or choose a PDF containing selectable text. The reader accepts 40–120,000 characters and up to 1,000 sentences. PDFs are limited to 15 MB and 100 pages.
 - The browser downloads [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) from Hugging Face on first use. Transformers.js embeds English sentences locally. The app selects central, diverse sentences and finds relevant passages for questions. Answers quote text verbatim and may include irrelevant passages. If the model is unavailable, the interface labels keyword-based results.
-- Text and PDF contents stay in the browser. Article URLs go to the app's server, which fetches public HTML or plain text using HTTPS over IPv4. Avoid sensitive links. Paywalls, bot protection, and JavaScript-only sites may prevent extraction.
+- Text and PDF contents stay in the browser. Standard Wikipedia links use Wikipedia’s public text API first. Other URLs and fallback requests go to the app's server, which fetches public HTML or plain text using HTTPS over IPv4. Avoid sensitive links. Paywalls, bot protection, and JavaScript-only sites may prevent extraction.
+
+**Read aloud** plays the selected sentences and highlights each one. Choose an English [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) voice or an installed device voice and adjust the speed. The first neural playback downloads a model and can take a minute. No speech API key is needed.
 
 ## Verify the web app
 
@@ -28,6 +30,8 @@ npm run test:browser
 ```
 
 The browser suite builds the app and starts a temporary server. It exercises all four sources, comparison, Q&A, export, mobile widths, themes and failure recovery. It uses test responses for article retrieval and Groq. The model needs network access on first use. Check the output for **Local AI** or **Keyword fallback**.
+
+For a real network check, run `npm run test:deployment` from `site` after building, or `npm run test:deployment -- https://apogee-web-xe7c.vercel.app` to check production. It exercises the article function, Wikipedia, PDF parsing, local AI, comparisons, routes and asset loading without mocks. It checks Groq configuration without spending credits.
 
 ## Deploy the web app
 

@@ -900,13 +900,101 @@ body:has(#diff[open]) {
 #explanation p {
   margin: 8px 0 0;
 }
+#analyze {
+  min-width: min(176px, 100%);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.ai-actions [aria-busy="true"] {
+  opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .ai-actions [aria-busy="true"] {
-    animation: thinking 0.75s ease-in-out infinite alternate;
+  .ai-actions [aria-busy="true"]::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--bar);
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+    border-radius: 50%;
+    animation: orbit-load 0.8s linear infinite;
   }
-  @keyframes thinking {
+  #paper:has(#analyze[aria-busy]) ~ #comparison #map {
+    position: relative;
+    overflow: hidden;
+    opacity: 1;
+  }
+  #paper:has(#analyze[aria-busy]) ~ #comparison #map::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.36;
+    animation: scan-source 1.6s ease-in-out infinite;
+  }
+  #points.analyzed {
+    animation: appear 0.28s ease-out;
+  }
+  @keyframes orbit-load {
     to {
-      opacity: 0.55;
+      transform: rotate(1turn);
     }
   }
+  @keyframes scan-source {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(334%);
+    }
+  }
+}
+.row:has(#tools),
+#tools:not([hidden]),
+#reader:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#read-aloud {
+  min-width: 7.6em;
+}
+#tools button {
+  min-height: 40px;
+}
+#reader {
+  background: var(--soft);
+  padding: 10px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-block: 10px;
+}
+#reader select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+}
+#speech-voice {
+  flex: 1 1 120px;
+  width: 120px;
+}
+#speech-status {
+  flex-basis: 100%;
+  line-height: 1.4;
+  color: var(--link);
+}
+#points li.reading {
+  background: var(--kept);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--kept);
+}
+#changes > div,
+#source li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 84px;
 }

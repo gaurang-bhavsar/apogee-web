@@ -1,3 +1,5 @@
+import { wikipediaText } from "./wikipedia.js";
+import { stopReading } from "./reader.js";
 import { prepareSource, pick, summarySize } from "./rank.js";
 import { excerpts, highlights } from "./paper.js";
 const $ = (id) => document.getElementById(id);
@@ -27,9 +29,12 @@ function lock(value) {
   document
     .querySelector("main")
     .querySelectorAll("button,textarea,input,select")
-    .forEach((el) => (el.disabled = value));
+    .forEach((el) => {
+      if (!el.closest("#reader") && el.id !== "read-aloud") el.disabled = value;
+    });
 }
 function reset() {
+  stopReading();
   $("explanation").hidden = true;
   lines = vectors = summary = passages = retained = null;
   $("points").replaceChildren();
@@ -72,29 +77,61 @@ $("clear").onclick = () => {
   reset();
   $("paste").focus();
 };
+$("address").onkeydown = (event) => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    $("go").click();
+  }
+};
 async function read() {
   if (tab === "text") return $("paste").value;
   if (tab === "url") {
     const url = $("address").value.trim();
     if (!/^https:\/\//i.test(url))
       throw Error("Enter a public article URL starting with https://");
-    status("Reading the article…");
+    let link;
     try {
-      const response = await fetch("/api/article", {
+      link = new URL(url);
+      if (link.username || link.password || link.port || url.length > 2048)
+        throw Error();
+    } catch {
+      throw Error("Enter a valid public HTTPS article URL.");
+    }
+    $("go").firstChild.textContent = "Reading article… ";
+    status("Reading the article…");
+    const wiki = await wikipediaText(link).catch(() => null);
+    if (wiki) return wiki;
+    let response;
+    try {
+      response = await fetch("/api/article", {
         signal: AbortSignal.timeout(16000),
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url: link.href }),
       });
-      if (!response.ok) throw Error();
-      const { text } = await response.json();
-      if (typeof text !== "string") throw Error();
-      return text;
-    } catch {
+    } catch (error) {
+      throw Error(
+        error.name === "TimeoutError"
+          ? "Article timed out. Retry or paste the text."
+          : "Couldn’t connect to the article reader. Check your connection.",
+      );
+    }
+    if (response.status === 413)
+      throw Error("Article too large. Paste a shorter section.");
+    if (response.status === 504)
+      throw Error("Article timed out. Retry or paste the text.");
+    if (response.status >= 500 || response.status === 404)
+      throw Error(
+        "Article reader unavailable. Paste the article text to continue.",
+      );
+    if (!response.ok)
       throw Error(
         "Unable to read this page. Try another public article or paste the text.",
       );
-    }
+    const data = await response.json().catch(() => null);
+    if (typeof data?.text !== "string")
+      throw Error("Invalid article response. Retry or paste the text.");
+    return data.text;
   }
   const file = $("file").files[0];
   if (!file || file.size > 15 * 1024 * 1024)
@@ -153,7 +190,12 @@ async function encode(data, button = $("keywords")) {
         if (data.progress !== undefined) {
           clearTimeout(timer);
           timer = setTimeout(fallback, 90000);
-          status("Analyzing source · " + data.progress + "%");
+          const label =
+            (data.stage || "Analyzing") +
+            (data.progress === null ? "…" : " · " + data.progress + "%");
+          if ($("analyze").hasAttribute("aria-busy"))
+            $("analyze").textContent = label;
+          status(label);
         } else resolve(data.vectors);
       };
       worker.postMessage(data);
@@ -177,6 +219,7 @@ function quote(parent, tag, i) {
   cite.onclick = () => {
     if (tab === "paper") return compare(i);
     $("source").closest("details").open = true;
+    populateSource();
     const sentence = $("source").children[i];
     sentence.tabIndex = -1;
     sentence.focus();
@@ -188,12 +231,23 @@ function add(parent, tag, text) {
   parent.append(node);
   return node;
 }
+function populateSource() {
+  if (!lines || $("source").childElementCount) return;
+  const rows = document.createDocumentFragment();
+  for (const line of lines) add(rows, "li", line);
+  $("source").append(rows);
+}
+const sourceDetails = $("source").closest("details");
+sourceDetails.ontoggle = () => {
+  if (sourceDetails.open) populateSource();
+};
 function render(selected, label, original) {
+  $("points").classList.remove("analyzed");
+  stopReading();
   summary = selected.map((i) => "• " + lines[i]).join("\n\n");
   $("points").replaceChildren();
-  $("source").replaceChildren();
   for (const i of selected) quote($("points"), "li", i);
-  for (const line of lines) add($("source"), "li", line);
+
   $("meta").textContent =
     label + " · " + selected.length + " of " + original.length + " sentences";
   $("empty").hidden = true;
@@ -247,7 +301,15 @@ function updateComparison(original, selected) {
   $("kept").textContent = retained.size + " kept";
   $("cut").textContent = original.length - retained.size + " cut";
   $("savings").textContent = shorter;
-  $("changes").replaceChildren();
+  if ($("changes").childElementCount === original.length) {
+    for (const [index, row] of [...$("changes").children].entries()) {
+      const kept = retained.has(index);
+      if (kept === row.classList.contains("kept")) continue;
+      row.className = kept ? "kept" : "omitted";
+      row.lastElementChild.remove();
+      add(row, kept ? "mark" : "del", original[index]);
+    }
+  } else $("changes").replaceChildren();
   $("map").replaceChildren();
   // Bound the number of bars so long documents still fit small screens.
   const size = Math.ceil(original.length / 72);
@@ -348,11 +410,15 @@ async function paperAction(button, loading, action) {
   }
 }
 $("analyze").onclick = () =>
-  paperAction($("analyze"), "Analyzing…", async () => {
+  paperAction($("analyze"), "Loading AI…", async () => {
     paperVectors ??= await encode(paperLines);
     vectors = paperVectors;
     analyzed = true;
     summarize(paperLines);
+    $("points").classList.remove("analyzed");
+    requestAnimationFrame(() => {
+      if (analyzed && tab === "paper") $("points").classList.add("analyzed");
+    });
   });
 $("explain").onclick = () =>
   paperAction($("explain"), "Explaining…", async () => {
@@ -396,6 +462,7 @@ $("go").onclick = async () => {
   try {
     const { original, lines: unique } = prepareSource(await read());
     lines = unique;
+    $("go").firstChild.textContent = "Analyzing… ";
     status("Loading local AI… The first download may take a minute.");
     vectors = await encode(lines);
     summarize(original);
@@ -403,6 +470,7 @@ $("go").onclick = async () => {
   } catch (e) {
     status(e.message, true);
   } finally {
+    $("go").firstChild.textContent = "Summarize ";
     lock(false);
   }
 };

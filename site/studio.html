@@ -248,8 +248,24 @@
             <h2>Summary</h2>
             <div id="tools" hidden>
               <button class="link" id="copy">Copy</button
+              ><button class="link" id="read-aloud" aria-pressed="false">
+                Read aloud</button
               ><button class="link" id="download">Download ↓</button>
             </div>
+          </div>
+          <div id="reader" hidden>
+            <select id="speech-voice" aria-label="Voice">
+              <option value="af_heart">Heart · US</option>
+              <option value="am_michael">Michael · US</option>
+              <option value="bf_emma">Emma · UK</option>
+            </select>
+            <select id="speech-rate" aria-label="Reading speed">
+              <option value=".85">0.85×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.15">1.15×</option>
+              <option value="1.3">1.3×</option>
+            </select>
+            <span id="speech-status" role="status"></span>
           </div>
           <div id="empty">
             <div class="paper"><b></b><b></b><b></b><b></b></div>

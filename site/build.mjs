@@ -18,6 +18,7 @@ for (const name of [
   "404.html",
   "studio.css",
   "studio.js",
+  "wikipedia.js",
   "paper.js",
   "rank.js",
   "model.js",
@@ -35,7 +36,9 @@ for (const path of [
   const html = readFileSync(path, "utf8");
   writeFileSync(
     path,
-    html.replace(/index\.html#(why|features)"/g, 'extension.html#$1"'),
+    html
+      .replace('<base href="./" />', '<base href="/" />')
+      .replace(/index\.html#(why|features)"/g, 'extension.html#$1"'),
   );
 }
 for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"])
@@ -65,3 +68,7 @@ copy("onnx-LICENSE.txt", "dist/vendor/onnx-LICENSE.txt");
 copy("LICENSE", "dist/LICENSE.txt");
 copy("node_modules/gsap/dist/gsap.min.js", "dist/vendor/gsap.min.js");
 copy("orbit.js", "dist/orbit.js");
+copy("speech-worker.js", "dist/speech-worker.js");
+copy("reader.js", "dist/reader.js");
+copy("node_modules/kokoro-js/dist/kokoro.web.js", "dist/vendor/kokoro.js");
+copy("node_modules/kokoro-js/LICENSE", "dist/vendor/kokoro-LICENSE.txt");

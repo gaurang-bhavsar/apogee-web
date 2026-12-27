@@ -8,14 +8,24 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     svgOrigin: "0 0",
   });
   const lift = gsap.quickTo(planet, "y", { duration: 0.6, ease: "power3.out" });
-  let release;
+  let release, frame;
+  let x, y;
+  function update() {
+    frame = 0;
+    const box = orbit.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    tilt(((x - box.left) / box.width - 0.5) * 16);
+    lift(((y - box.top) / box.height - 0.5) * 15);
+  }
   function follow(event) {
     clearTimeout(release);
-    const box = orbit.getBoundingClientRect();
-    tilt(((event.clientX - box.left) / box.width - 0.5) * 16);
-    lift(((event.clientY - box.top) / box.height - 0.5) * 15);
+    x = event.clientX;
+    y = event.clientY;
+    frame ||= requestAnimationFrame(update);
   }
   function settle(event) {
+    cancelAnimationFrame(frame);
+    frame = 0;
     clearTimeout(release);
     release = setTimeout(
       () => {
@@ -30,6 +40,7 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
   orbit.addEventListener("pointerleave", settle);
   orbit.addEventListener("pointercancel", settle);
   return () => {
+    cancelAnimationFrame(frame);
     clearTimeout(release);
     orbit.removeEventListener("pointermove", follow);
     orbit.removeEventListener("pointerdown", follow);

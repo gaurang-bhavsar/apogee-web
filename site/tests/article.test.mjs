@@ -2,7 +2,7 @@ import test, { before, after } from "node:test";
 import { once } from "node:events";
 import assert from "node:assert/strict";
 import { server } from "../server.mjs";
-import { extractArticle } from "../api/article.js";
+import { extractArticle } from "../article-reader.js";
 
 let base;
 before(async () => {
@@ -55,3 +55,12 @@ for (const [name, method, type, body, code] of [
     assert((await response.json()).error);
   });
 }
+
+test("Wikipedia extraction skips empty headers, metadata and footnote numbers", () => {
+  const body =
+    '<div class="mw-parser-output"></div><div class="mw-parser-output"><table><tr><td><p>Flag</p></td></tr></table><p>Nice is a city on the French Riviera.<sup>[12]</sup></p><p>It lies on the Mediterranean coast.</p></div>';
+  assert.equal(
+    extractArticle(body, new URL("https://en.wikipedia.org/wiki/Nice")),
+    "Nice is a city on the French Riviera. It lies on the Mediterranean coast.",
+  );
+});
