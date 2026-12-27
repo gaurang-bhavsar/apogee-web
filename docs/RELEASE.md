@@ -136,7 +136,7 @@ Verify a download and its signature (replace `X.Y.Z`):
 ```bash
 cosign verify-blob \
   --bundle apogee-X.Y.Z-chrome.zip.sigstore.json \
-  --certificate-identity "https://github.com/darshi1337/apogee/.github/workflows/release.yml@refs/tags/vX.Y.Z" \
+  --certificate-identity "https://github.com/gaurang-bhavsar/apogee-web/.github/workflows/release.yml@refs/tags/vX.Y.Z" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   apogee-X.Y.Z-chrome.zip
 

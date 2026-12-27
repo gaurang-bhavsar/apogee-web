@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" stroke="#191436" stroke-width="4" stroke-linejoin="round">
+ <defs>
+  <pattern id="cells" width="26" height="28" patternUnits="userSpaceOnUse">
+   <rect width="26" height="28" fill="#483390" stroke="#beafff" stroke-width="2"/>
+   <path d="M4 4H22M4 8H22" stroke="#8675de" stroke-width="2"/>
+  </pattern>
+  <g id="wing">
+   <path d="M0 0H209V120H0Z" fill="#7362bf"/>
+   <rect width="208" height="112" fill="url(#cells)"/>
+   <path d="M104 0V112" stroke-width="6"/>
+   <path d="M0 0H208L85 112H0" fill="#e9e5ff" stroke="none" opacity=".14"/>
+  </g>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V6" stroke-width="2"/></pattern>
+ </defs>
+ <g transform="rotate(-28 320 300)">
+  <path d="M70 302H570V318H70Z" fill="#ffc759"/>
+  <use href="#wing" transform="translate(33 197) skewY(13)"/>
+  <use href="#wing" transform="translate(398 246) skewY(13)"/>
+  <g transform="rotate(12 320 310)">
+   <path d="M269 336V411Q317 449 371 411V336" fill="#9080cf"/>
+   <ellipse cx="320" cy="408" rx="51" ry="22" fill="#392968"/>
+   <path d="M303 411L293 449Q319 464 346 449L337 411Z" fill="#ff9b52"/>
+   <path d="M246 222V369C246 413 394 413 394 369V222" fill="#fff5df"/>
+   <path d="M330 245V400Q372 399 392 375V223" fill="#b7a7f2" stroke="none"/>
+   <path d="M364 240V394L390 379V230" fill="url(#hatch)" stroke="none"/>
+   <ellipse cx="320" cy="222" rx="74" ry="31" fill="#e8dfff"/>
+   <path d="M246 347C246 391 394 391 394 347M246 355C246 399 394 399 394 355" fill="none"/>
+   <circle cx="304" cy="312" r="36" fill="#352467"/>
+   <circle cx="304" cy="312" r="28" fill="#9275fa"/>
+   <circle cx="307" cy="310" r="20" fill="#231743"/>
+   <circle cx="317" cy="298" r="8" fill="ivory" stroke="none"/>
+   <path d="M301 222L304 160H336L339 222Q320 232 301 222" fill="#ffb455"/>
+   <g transform="rotate(19 320 166)">
+    <path d="M215 123C231 241 407 241 425 123Z" fill="#a192f0"/>
+    <ellipse cx="320" cy="123" rx="105" ry="34" fill="#fff6e4"/>
+    <ellipse cx="320" cy="127" rx="85" ry="23" fill="#cbc1ff"/>
+    <path d="M264 140L320 62L376 140M320 143V62" fill="none"/>
+    <circle cx="320" cy="62" r="11" fill="#ff974c"/>
+   </g>
+  </g>
+ </g>
+</svg>

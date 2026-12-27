@@ -4,13 +4,7 @@
 
 **Do not open a public issue for security or privacy vulnerabilities.**
 
-Report it privately. Either channel works:
-
-- Use GitHub [private vulnerability reporting](https://github.com/darshi1337/apogee/security/advisories/new) (Security tab, then "Report a vulnerability"). We prefer this channel.
-
-- Send email to annupamp1337@gmail.com.
-
-One person maintains Apogee in spare time. Expect a first reply within about one week, not within hours. You will get an acknowledgement. We will assess whether it is reproducible. We will give a fix timeline.
+Use [private vulnerability reporting](https://github.com/gaurang-bhavsar/apogee-web/security/advisories/new) in the repository’s Security tab.
 
 If you want credit in the release notes and the advisory, say so. Tell me the name to use.
 

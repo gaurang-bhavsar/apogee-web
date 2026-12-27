@@ -21,7 +21,7 @@ export const LOOPBACK_HOSTS = ["localhost", "127.0.0.1"];
 // Resolve this extension's own initiator domain for declarativeNetRequest
 // initiatorDomains. Using runtime.getURL("") handles both Chromium
 // (chrome-extension://<id>/) and Firefox (moz-extension://<uuid>/), whereas
-// Firefox sets runtime.id to the add-on ID ("apogee@darshi.dev") rather than
+// Firefox sets runtime.id to the add-on ID rather than
 // the moz-extension:// UUID host.
 export function getExtensionInitiatorDomain() {
   if (typeof chrome === "undefined" || !chrome.runtime) return null;

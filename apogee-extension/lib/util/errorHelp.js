@@ -1,7 +1,7 @@
 // Every failure links to docs/ERROR.md by heading slug, so anchors must stay
 // in sync with that file.
 export const ERROR_HELP_URL =
-  "https://github.com/darshi1337/apogee/blob/main/docs/ERROR.md";
+  "https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/ERROR.md";
 
 // Order matters: internal strings first, then in-browser over Ollama,
 // since the WebLLM message names Ollama as the fix.

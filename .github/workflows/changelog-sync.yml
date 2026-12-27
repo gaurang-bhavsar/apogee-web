@@ -58,7 +58,17 @@ jobs:
           UNRELEASED_BODY: ${{ runner.temp }}/unreleased-body.md
         run: |
           set -euo pipefail
-          git-cliff --config cliff.toml --unreleased > "$UNRELEASED_BODY"
+          # Limit the first release to this web project, even in clones with no tags.
+          start=0a2c14db642cf30217e75884dbd4f2c750b5a164
+          tag=$(git describe --tags --match 'v[0-9]*' --abbrev=0 HEAD 2>/dev/null || true)
+          if [[ -n "$tag" ]] && git merge-base --is-ancestor "$start" "$tag"; then
+            start="$tag"
+          fi
+          git-cliff --config cliff.toml --unreleased "$start..HEAD" > "$UNRELEASED_BODY"
+          # Preserve the initial handwritten notes until there are web commits to list.
+          if [[ "$start" != "$tag" ]] && ! grep -q '[^[:space:]]' "$UNRELEASED_BODY"; then
+            exit 0
+          fi
           python3 - <<'EOF'
           import os
           from pathlib import Path

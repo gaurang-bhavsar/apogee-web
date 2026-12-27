@@ -26,6 +26,5 @@
       "addWords": true
     }
   ],
-  "ignoreWords": ["darshi"],
   "ignoreRegExpList": ["GHSA-[a-z0-9-]+"]
 }

@@ -12,8 +12,8 @@ This guide explains the Apogee codebase layout and repo folder structure. It cov
 
 1. Clone the repo to your local machine:
    ```bash
-   git clone https://github.com/darshi1337/apogee.git
-   cd apogee
+   git clone https://github.com/gaurang-bhavsar/apogee-web.git
+   cd apogee-web
    ```
 2. Install extension dependencies:
    ```bash

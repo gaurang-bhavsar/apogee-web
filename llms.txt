@@ -1,4 +1,8 @@
-# Apogee
+# Apogee Web
+
+The web app summarizes pasted text, public articles, and PDFs. Reading Studio runs in the browser. The article reader uses the server at /api/article.
+
+## Browser extension
 
 Apogee is an offline-first, private browser extension for Chrome, Edge, and Firefox. It runs LLM inference on-device using WebGPU (WebLLM), WebAssembly (Transformers.js), or local servers over loopback (Ollama, llama.cpp). It summarizes web content, YouTube/Bilibili videos, and PDFs, answers questions using on-device retrieval, and provides an extract-only "Copy text" action to copy cleaned page text without running an AI model.
 
@@ -34,7 +38,7 @@ Apogee is an offline-first, private browser extension for Chrome, Edge, and Fire
 
 - `docs/`: Architecture, development, browser, model, and troubleshooting guides. Root files hold project-wide policy and community docs.
 
-- `site/`: Static GitHub Pages marketing site. No build step; deployed as-is.
+- `site/`: Reading Studio and the extension site. Run npm start from this directory to build and serve the app. GitHub Pages serves the static extension site.
 
 ## Architecture
 

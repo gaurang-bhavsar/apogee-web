@@ -9,28 +9,28 @@ body = """
 ### Added
 
 {% for commit in added -%}
-- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/darshi1337/apogee/commit/{{ commit.id }}))
+- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/gaurang-bhavsar/apogee-web/commit/{{ commit.id }}))
 {% endfor %}
 {% endif -%}
 {% if fixed -%}
 ### Fixed
 
 {% for commit in fixed -%}
-- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/darshi1337/apogee/commit/{{ commit.id }}))
+- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/gaurang-bhavsar/apogee-web/commit/{{ commit.id }}))
 {% endfor %}
 {% endif -%}
 {% if changed -%}
 ### Changed
 
 {% for commit in changed -%}
-- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/darshi1337/apogee/commit/{{ commit.id }}))
+- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/gaurang-bhavsar/apogee-web/commit/{{ commit.id }}))
 {% endfor %}
 {% endif -%}
 {% if security -%}
 ### Security
 
 {% for commit in security -%}
-- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/darshi1337/apogee/commit/{{ commit.id }}))
+- {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/gaurang-bhavsar/apogee-web/commit/{{ commit.id }}))
 {% endfor %}
 {% endif -%}
 """

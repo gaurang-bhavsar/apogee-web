@@ -161,24 +161,24 @@ const html = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Changelog | apogee</title>
+    <title>Changelog | Apogee Web</title>
     <meta
       name="description"
-      content="Every tagged release of apogee, with version numbers, dates, and changes preserved from CHANGELOG.md."
+      content="New features, fixes, and updates to Apogee Web."
     />
-    <link rel="icon" href="assets/orb.png" />
+    <link rel="icon" href="assets/apogee-web.svg" />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <main id="top" class="frame">
-      <div class="rules" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
       <header class="nav">
         <div class="wrap nav-inner">
           <a class="brand" href="index.html">
-            <img src="assets/orb.png" alt="" />
-            apogee
+            <img src="assets/apogee-web.svg" alt="" />
+            apogee web
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="index.html#why">Why apogee</a>
@@ -186,12 +186,13 @@ const html = `<!doctype html>
             <a href="docs/index.html">Docs</a>
             <a href="changelog.html" aria-current="page">Changelog</a>
             <a
-              href="https://github.com/darshi1337/apogee"
+              href="https://github.com/gaurang-bhavsar/apogee-web"
               target="_blank"
               rel="noopener"
               >GitHub</a
             >
           </nav>
+          <button hidden type="button" class="theme-toggle" aria-label="Dark mode"></button>
         </div>
       </header>
 
@@ -204,13 +205,13 @@ const html = `<!doctype html>
           <div class="page-head-side">
             <p class="lead">${introLead}</p>
             <p class="page-note">
-              ${introNote} The canonical source is
+              ${introNote}
               <a
-                href="https://github.com/darshi1337/apogee/blob/main/CHANGELOG.md"
+                href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CHANGELOG.md"
                 target="_blank"
                 rel="noopener"
-                >CHANGELOG.md</a
-              >.
+                >View changes on GitHub ↗</a
+              >
             </p>
           </div>
         </div>
@@ -257,56 +258,40 @@ ${releases.map(renderRelease).join("\n")}
         <div class="fcol">
           <h3>Source</h3>
           <a
-            href="https://github.com/darshi1337/apogee"
+            href="https://github.com/gaurang-bhavsar/apogee-web"
             target="_blank"
             rel="noopener"
             >GitHub</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/PRIVACY.md"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/PRIVACY.md"
             target="_blank"
             rel="noopener"
             >Privacy notice</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/CONTRIBUTING.md"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CONTRIBUTING.md"
             target="_blank"
             rel="noopener"
             >Contributing</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/LICENSE"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/LICENSE"
             target="_blank"
             rel="noopener"
             >MITNC-1.0 License</a
           >
         </div>
         <div class="fcol">
-          <h3>Social</h3>
+          <h3>GitHub</h3>
           <div class="fsocial">
             <a
-              href="https://github.com/darshi1337/apogee"
+              href="https://github.com/gaurang-bhavsar/apogee-web"
               target="_blank"
               rel="noopener"
-              aria-label="apogee on GitHub"
+              aria-label="Apogee Web on GitHub"
             >
               <span class="ico ico-github" aria-hidden="true"></span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/priyadarshi-annupam-379528258/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Priyadarshi Annupam on LinkedIn"
-            >
-              <span class="ico ico-linkedin" aria-hidden="true"></span>
-            </a>
-            <a
-              href="https://x.com/darshi1337"
-              target="_blank"
-              rel="noopener"
-              aria-label="darshi1337 on X"
-            >
-              <span class="ico ico-x" aria-hidden="true"></span>
             </a>
           </div>
         </div>
@@ -314,23 +299,13 @@ ${releases.map(renderRelease).join("\n")}
 
       <div class="wrap foot-legal">
         <p>
-          apogee is an offline-first, privacy-respecting AI summarizer. Built in
-          the open, released under the MITNC-1.0 License.
+          Apogee Web · MITNC-1.0 License
         </p>
         <p>This page sets no cookies and loads no analytics.</p>
       </div>
 
-      <div class="wrap foot-mark" aria-hidden="true">apogee</div>
+      <div class="wrap foot-mark" aria-hidden="true">apogee web</div>
     </footer>
-    <noscript
-      ><style>
-        .reveal,
-        [data-split] .w {
-          opacity: 1;
-          transform: none;
-        }
-      </style></noscript
-    >
     <script src="app.js" defer></script>
   </body>
 </html>

@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Documentation | apogee</title>
+    <title>Documentation | Apogee Web</title>
     <meta
       name="description"
       content="Guides for installing apogee, running local models, troubleshooting, privacy, architecture, and contributing."
     />
-    <link rel="icon" href="../assets/orb.png" />
+    <link rel="icon" href="../assets/apogee-web.svg" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../theme.css" />
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <main id="top" class="frame">
-      <div class="rules" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
       <header class="nav">
         <div class="wrap nav-inner">
           <a class="brand" href="../index.html">
-            <img src="../assets/orb.png" alt="" />
-            apogee
+            <img src="../assets/apogee-web.svg" alt="" />
+            apogee web
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="../index.html#why">Why apogee</a>
@@ -28,21 +28,43 @@
             <a href="index.html" aria-current="page">Docs</a>
             <a href="../changelog.html">Changelog</a>
             <a
-              href="https://github.com/darshi1337/apogee"
+              href="https://github.com/gaurang-bhavsar/apogee-web"
               target="_blank"
               rel="noopener"
               >GitHub</a
             >
           </nav>
+          <button
+            hidden
+            type="button"
+            class="theme-toggle"
+            aria-label="Dark mode"
+          ></button>
         </div>
       </header>
 
       <section class="page-head" id="content">
-        <div class="wrap page-head-grid">
+        <div class="wrap page-head-grid library">
           <div class="page-head-main">
             <p class="eyebrow">Documentation</p>
             <h1>Docs</h1>
+            <input
+              hidden
+              id="guide-search"
+              type="search"
+              aria-label="Search guides"
+              placeholder="Search guides"
+            />
           </div>
+          <nav class="books" aria-label="Guide sections">
+            <a href="#start" aria-label="Start here">Start here</a>
+            <a href="#models" aria-label="Models and languages">Models</a>
+            <a href="#help" aria-label="Troubleshooting">Help</a>
+            <a href="#project" aria-label="Project and contributing">Project</a>
+            <a href="#maintainers" aria-label="Maintaining apogee"
+              >Maintainers</a
+            >
+          </nav>
           <div class="page-head-side">
             <p class="lead">
               Everything you need to install apogee, run a model on your own
@@ -56,7 +78,10 @@
         </div>
       </section>
 
-      <section class="doc-section">
+      <p hidden class="wrap" id="no-guides" role="status">
+        No matching guides.
+      </p>
+      <section id="start" class="doc-section">
         <div class="wrap">
           <div class="doc-section-head">
             <h2>Start here</h2>
@@ -68,7 +93,7 @@
           <div class="doc-grid doc-grid--four">
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/README.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/README.md"
               target="_blank"
               rel="noopener"
             >
@@ -82,7 +107,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/BROWSERS.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/BROWSERS.md"
               target="_blank"
               rel="noopener"
             >
@@ -96,7 +121,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/PRIVACY.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/PRIVACY.md"
               target="_blank"
               rel="noopener"
             >
@@ -110,7 +135,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/SUPPORT.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/SUPPORT.md"
               target="_blank"
               rel="noopener"
             >
@@ -126,7 +151,7 @@
         </div>
       </section>
 
-      <section class="doc-section">
+      <section id="models" class="doc-section">
         <div class="wrap">
           <div class="doc-section-head">
             <h2>Models &amp; languages</h2>
@@ -138,7 +163,7 @@
           <div class="doc-grid doc-grid--four">
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/MODELS.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/MODELS.md"
               target="_blank"
               rel="noopener"
             >
@@ -152,7 +177,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/OLLAMA.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/OLLAMA.md"
               target="_blank"
               rel="noopener"
             >
@@ -166,7 +191,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/LLAMACPP.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/LLAMACPP.md"
               target="_blank"
               rel="noopener"
             >
@@ -180,7 +205,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/TRANSLATION.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/TRANSLATION.md"
               target="_blank"
               rel="noopener"
             >
@@ -196,7 +221,7 @@
         </div>
       </section>
 
-      <section class="doc-section">
+      <section id="help" class="doc-section">
         <div class="wrap">
           <div class="doc-section-head">
             <h2>Troubleshooting</h2>
@@ -208,7 +233,7 @@
           <div class="doc-grid doc-grid--two">
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/TROUBLESHOOTING.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/TROUBLESHOOTING.md"
               target="_blank"
               rel="noopener"
             >
@@ -222,7 +247,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/ERROR.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/ERROR.md"
               target="_blank"
               rel="noopener"
             >
@@ -238,7 +263,7 @@
         </div>
       </section>
 
-      <section class="doc-section">
+      <section id="project" class="doc-section">
         <div class="wrap">
           <div class="doc-section-head">
             <h2>Project &amp; contributing</h2>
@@ -250,7 +275,7 @@
           <div class="doc-grid doc-grid--six">
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/ARCHITECTURE.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/ARCHITECTURE.md"
               target="_blank"
               rel="noopener"
             >
@@ -264,7 +289,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/DEVELOPMENT.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/DEVELOPMENT.md"
               target="_blank"
               rel="noopener"
             >
@@ -278,7 +303,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/CONTRIBUTING.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CONTRIBUTING.md"
               target="_blank"
               rel="noopener"
             >
@@ -292,7 +317,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/CODE_OF_CONDUCT.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CODE_OF_CONDUCT.md"
               target="_blank"
               rel="noopener"
             >
@@ -306,7 +331,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/SECURITY.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/SECURITY.md"
               target="_blank"
               rel="noopener"
             >
@@ -320,7 +345,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/ROADMAP.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/ROADMAP.md"
               target="_blank"
               rel="noopener"
             >
@@ -336,7 +361,7 @@
         </div>
       </section>
 
-      <section class="doc-section">
+      <section id="maintainers" class="doc-section">
         <div class="wrap">
           <div class="doc-section-head">
             <h2>Maintaining apogee</h2>
@@ -348,7 +373,7 @@
           <div class="doc-grid doc-grid--two">
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/RELEASE.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/RELEASE.md"
               target="_blank"
               rel="noopener"
             >
@@ -362,7 +387,7 @@
             </a>
             <a
               class="doc-card"
-              href="https://github.com/darshi1337/apogee/blob/main/docs/STORE-LISTING.md"
+              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/docs/STORE-LISTING.md"
               target="_blank"
               rel="noopener"
             >
@@ -383,10 +408,7 @@
           <div>
             <p class="eyebrow">Release history</p>
             <h2>Changelog</h2>
-            <p>
-              Every tagged release, newest first, with version numbers, dates,
-              and changes preserved from the repository.
-            </p>
+            <p>See what changed in Apogee Web.</p>
           </div>
           <a class="btn btn-fill" href="../changelog.html">
             Read the changelog
@@ -423,80 +445,52 @@
         <div class="fcol">
           <h3>Source</h3>
           <a
-            href="https://github.com/darshi1337/apogee"
+            href="https://github.com/gaurang-bhavsar/apogee-web"
             target="_blank"
             rel="noopener"
             >GitHub</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/PRIVACY.md"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/PRIVACY.md"
             target="_blank"
             rel="noopener"
             >Privacy notice</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/CONTRIBUTING.md"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CONTRIBUTING.md"
             target="_blank"
             rel="noopener"
             >Contributing</a
           >
           <a
-            href="https://github.com/darshi1337/apogee/blob/main/LICENSE"
+            href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/LICENSE"
             target="_blank"
             rel="noopener"
             >MITNC-1.0 License</a
           >
         </div>
         <div class="fcol">
-          <h3>Social</h3>
+          <h3>GitHub</h3>
           <div class="fsocial">
             <a
-              href="https://github.com/darshi1337/apogee"
+              href="https://github.com/gaurang-bhavsar/apogee-web"
               target="_blank"
               rel="noopener"
-              aria-label="apogee on GitHub"
+              aria-label="Apogee Web on GitHub"
             >
               <span class="ico ico-github" aria-hidden="true"></span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/priyadarshi-annupam-379528258/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Priyadarshi Annupam on LinkedIn"
-            >
-              <span class="ico ico-linkedin" aria-hidden="true"></span>
-            </a>
-            <a
-              href="https://x.com/darshi1337"
-              target="_blank"
-              rel="noopener"
-              aria-label="darshi1337 on X"
-            >
-              <span class="ico ico-x" aria-hidden="true"></span>
             </a>
           </div>
         </div>
       </div>
 
       <div class="wrap foot-legal">
-        <p>
-          apogee is an offline-first, privacy-respecting AI summarizer. Built in
-          the open, released under the MITNC-1.0 License.
-        </p>
+        <p>Apogee Web · MITNC-1.0 License</p>
         <p>This page sets no cookies and loads no analytics.</p>
       </div>
 
-      <div class="wrap foot-mark" aria-hidden="true">apogee</div>
+      <div class="wrap foot-mark" aria-hidden="true">apogee web</div>
     </footer>
-    <noscript
-      ><style>
-        .reveal,
-        [data-split] .w {
-          opacity: 1;
-          transform: none;
-        }
-      </style></noscript
-    >
     <script src="../app.js" defer></script>
   </body>
 </html>

@@ -639,7 +639,7 @@
   },
   "madeWith": { "message": "Made with", "description": "Footer lead text" },
   "madeWithBy": {
-    "message": "by darshi1337 and",
+    "message": "by",
     "description": "Footer attribution"
   },
   "contributors": {

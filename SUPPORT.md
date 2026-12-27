@@ -2,7 +2,7 @@
 
 ## Questions about setup or use
 
-Open a [Q&A discussion](https://github.com/darshi1337/apogee/discussions/categories/q-a). Setup, model choice, Ollama config, or anything that is not a bug yet belongs there. You will get an answer faster than by opening an issue.
+Open a [Q&A discussion](https://github.com/gaurang-bhavsar/apogee-web/discussions/categories/q-a). Setup, model choice, Ollama config, or anything that is not a bug yet belongs there. You will get an answer faster than by opening an issue.
 
 Read the relevant guide first:
 
@@ -13,7 +13,7 @@ Read the relevant guide first:
 
 ## Bugs and feature requests
 
-Use the [issue templates](https://github.com/darshi1337/apogee/issues/new/choose). The bug form tells you what to include. For a site that extracts badly, use the site support form instead.
+Use the [issue templates](https://github.com/gaurang-bhavsar/apogee-web/issues/new/choose). The bug form tells you what to include. For a site that extracts badly, use the site support form instead.
 
 ## Security vulnerabilities
 

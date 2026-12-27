@@ -1,80 +1,132 @@
-(function () {
-  "use strict";
+const search = document.querySelector("#guide-search");
+if (search) {
+  const sections = document.querySelectorAll(".doc-section:not(.doc-callout)");
+  search.hidden = false;
+  function filterGuides() {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    for (const section of sections) {
+      for (const guide of section.querySelectorAll(".doc-card")) {
+        guide.hidden = !guide.textContent
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .includes(query);
+        if (!guide.hidden) count++;
+      }
+      section.hidden = !section.querySelector(".doc-card:not([hidden])");
+      document.querySelector('.books a[href="#' + section.id + '"]').hidden =
+        section.hidden;
+    }
+    document.querySelector("#no-guides").hidden = count !== 0;
+  }
+  search.addEventListener("input", filterGuides);
+  filterGuides();
+}
 
-  function initReveal() {
-    var reduceMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // With reduced motion, skip word-splitting and scroll-triggered reveals
-    // entirely so content is present on first paint with no animation.
-    if (reduceMotion) {
-      Array.prototype.forEach.call(
-        document.querySelectorAll(".reveal, [data-split]"),
-        function (t) {
-          t.classList.add("in");
+const flight = document.querySelector(".flight");
+if (flight) {
+  const scene = flight.parentElement;
+  const satellite = flight.querySelector("img");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let spin;
+  function syncMotion() {
+    flight.disabled = !motion.matches;
+    spin?.cancel();
+    flight.style.transform = "";
+  }
+  syncMotion();
+  motion.addEventListener("change", syncMotion);
+  scene.onpointermove = (event) => {
+    if (flight.disabled) return;
+    const box = scene.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    flight.style.transform = `translate(${x * 16}%,${y * 16}%) rotate(${x * 14}deg)`;
+  };
+  scene.onpointerleave = scene.onpointercancel = () => {
+    flight.style.transform = "";
+  };
+  flight.onclick = () => {
+    spin?.cancel();
+    spin = satellite.animate(
+      [
+        { transform: "rotate(0deg)" },
+        {
+          transform: "rotate(-15deg) scale(.8)",
+          offset: 0.18,
+          easing: "cubic-bezier(.22,.75,.25,1.16)",
         },
-      );
-      return;
-    }
+        { transform: "rotate(360deg)" },
+      ],
+      1150,
+    );
+  };
+}
 
-    Array.prototype.forEach.call(
-      document.querySelectorAll("[data-split]"),
-      function (el) {
-        var nodes = Array.prototype.slice.call(el.childNodes);
-        el.textContent = "";
-        var i = 0;
-        nodes.forEach(function (node) {
-          if (node.nodeType === 1 && node.tagName === "BR") {
-            el.appendChild(document.createElement("br"));
-            return;
-          }
-          node.textContent.split(/(\s+)/).forEach(function (t) {
-            if (t === "") return;
-            if (/^\s+$/.test(t)) {
-              el.appendChild(document.createTextNode(t));
-              return;
-            }
-            var s = document.createElement("span");
-            s.className = "w";
-            s.style.setProperty("--wi", i++);
-            s.textContent = t;
-            el.appendChild(s);
-          });
-        });
+// Heights encode the number of entries in each release.
+const index = document.querySelector(".release-index-inner");
+if (index) {
+  const links = [...index.querySelectorAll("a")];
+  const releases = links.map((link) => document.querySelector(link.hash));
+  const counts = releases.map(
+    (section) => section.querySelectorAll("li").length,
+  );
+  const peak = Math.max(1, ...counts);
+  const chart = document.createElement("div");
+  chart.className = links.length < 5 ? "history compact-history" : "history";
+  const caption = document.createElement("span");
+  chart.append(caption);
+  document.querySelector(".page-head-side").append(chart);
+  let active = 0;
+  function describe(i) {
+    caption.textContent = [
+      links[i].textContent,
+      links[i].title,
+      counts[i] + " entries",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  links.forEach((link, i) => {
+    const bar = document.createElement("a");
+    bar.href = link.hash;
+    if (links.length < 5) bar.textContent = link.textContent;
+    bar.setAttribute(
+      "aria-label",
+      link.textContent + ", " + counts[i] + " entries",
+    );
+    bar.style.setProperty("--height", (counts[i] / peak) * 100 + "%");
+    bar.onfocus = bar.onpointerenter = () => describe(i);
+    chart.append(bar);
+  });
+  chart.onpointerleave = chart.onfocusout = () => describe(active);
+  describe(0);
+  let observer;
+  function observeReleases() {
+    observer?.disconnect();
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links[active].removeAttribute("aria-current");
+          active = releases.indexOf(entry.target);
+          const current = links[active];
+          current.setAttribute("aria-current", "location");
+          index.scrollLeft =
+            current.offsetLeft -
+            index.clientWidth / 2 +
+            current.offsetWidth / 2;
+          describe(active);
+        }
+      },
+      {
+        rootMargin: "-100px 0px -" + Math.max(0, innerHeight - 110) + "px 0px",
+        threshold: 0,
       },
     );
-
-    var targets = document.querySelectorAll(".reveal, [data-split]");
-    if (!("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(targets, function (t) {
-        t.classList.add("in");
-      });
-      return;
-    }
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-    Array.prototype.forEach.call(targets, function (t) {
-      io.observe(t);
-    });
+    // Observe a thin band under the sticky index.
+    releases.forEach((section) => observer.observe(section));
   }
-
-  function ready() {
-    initReveal();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", ready);
-  } else {
-    ready();
-  }
-})();
+  observeReleases();
+  window.addEventListener("resize", observeReleases);
+}
