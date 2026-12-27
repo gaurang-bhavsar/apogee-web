@@ -36,7 +36,7 @@ This Code of Conduct applies everywhere in our community. It also applies when s
 
 ## Enforcement
 
-If you see abusive behavior, report it to the community leaders at annupamp1337@gmail.com.
+If you see abusive behavior, report it privately using [GitHub’s reporting tools](https://github.com/contact/report-abuse).
 
 We will review and investigate reports quickly and fairly.
 

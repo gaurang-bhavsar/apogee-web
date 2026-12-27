@@ -35,11 +35,11 @@ Chosen name: **Apogee – Local AI Page Summarizer** (33 characters, under the 4
 
 - **Language:** English (United States)
 
-- **Homepage URL:** https://darshi1337.github.io/apogee/
+- **Homepage URL:** https://github.com/gaurang-bhavsar/apogee-web#readme
 
-- **Support URL:** https://github.com/darshi1337/apogee/issues
+- **Support URL:** https://github.com/gaurang-bhavsar/apogee-web/issues
 
-- **Privacy policy URL:** https://github.com/darshi1337/apogee/blob/main/PRIVACY.md
+- **Privacy policy URL:** https://github.com/gaurang-bhavsar/apogee-web/blob/main/PRIVACY.md
 
 - **Mature content:** No
 
@@ -140,7 +140,7 @@ REQUIREMENTS
 
 LICENSE
 
-Apogee is free and source-available under the MITNC-1.0 license. Source, issues, and releases: https://github.com/darshi1337/apogee
+Apogee is free and source-available under the MITNC-1.0 license. Source, issues, and releases: https://github.com/gaurang-bhavsar/apogee-web
 
 ## Alternative comparison
 

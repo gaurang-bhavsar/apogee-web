@@ -4727,13 +4727,13 @@ document.querySelectorAll(".brand").forEach((brand) => {
 });
 
 document.getElementById("contributeBtn")?.addEventListener("click", () => {
-  chrome.tabs.create({ url: "https://github.com/darshi1337/apogee" });
+  chrome.tabs.create({ url: "https://github.com/gaurang-bhavsar/apogee-web" });
 });
 document.getElementById("bugBtn")?.addEventListener("click", () => {
-  chrome.tabs.create({ url: "https://github.com/darshi1337/apogee/issues" });
+  chrome.tabs.create({ url: "https://github.com/gaurang-bhavsar/apogee-web/issues" });
 });
 document.getElementById("featureBtn")?.addEventListener("click", () => {
-  chrome.tabs.create({ url: "https://github.com/darshi1337/apogee/issues" });
+  chrome.tabs.create({ url: "https://github.com/gaurang-bhavsar/apogee-web/issues" });
 });
 
 settingsBackBtn?.addEventListener("click", () => {

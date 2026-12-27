@@ -108,11 +108,11 @@ test("getExtensionInitiatorDomain resolves Chrome and Firefox extension hosts", 
     };
     assert.strictEqual(getExtensionInitiatorDomain(), CHROME_EXT_ID);
 
-    // Firefox sets runtime.id to the add-on ID ("apogee@darshi.dev"), while
+    // Firefox sets runtime.id to the add-on ID ("test@example.org"), while
     // requests carry the moz-extension://<uuid> origin.
     globalThis.chrome = {
       runtime: {
-        id: "apogee@darshi.dev",
+        id: "test@example.org",
         getURL: (p = "") => `moz-extension://${FIREFOX_EXT_UUID}/${p}`,
       },
     };
@@ -121,7 +121,7 @@ test("getExtensionInitiatorDomain resolves Chrome and Firefox extension hosts", 
     // Without getURL, Firefox add-on IDs containing "@" must not be used.
     globalThis.chrome = {
       runtime: {
-        id: "apogee@darshi.dev",
+        id: "test@example.org",
       },
     };
     assert.strictEqual(getExtensionInitiatorDomain(), null);
@@ -213,7 +213,7 @@ test("website-initiated loopback requests keep their Origin header (#726)", asyn
       name: "Firefox",
       origin: `moz-extension://${FIREFOX_EXT_UUID}`,
       runtime: {
-        id: "apogee@darshi.dev",
+        id: "test@example.org",
         getURL: (p = "") => `moz-extension://${FIREFOX_EXT_UUID}/${p}`,
       },
     },

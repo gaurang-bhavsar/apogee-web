@@ -4,13 +4,17 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node build.mjs && node server.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "lint": "prettier --check \"*.html\" \"docs/*.html\" \"*.js\" \"*.mjs\" \"*.css\" \"api/*.js\" \"tests/*.mjs\"",
+    "pretest:browser": "npm run build"
   },
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "@mozilla/readability": "^0.6.0",
+    "gsap": "^3.15.1",
     "ipaddr.js": "^2.5.0",
     "jsdom": "^31.3.0",
     "pdfjs-dist": "^6.5.438"

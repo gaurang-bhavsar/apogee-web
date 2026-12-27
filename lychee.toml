@@ -6,7 +6,7 @@
 exclude = [
   "http://127\\.0\\.0\\.1.*",
   "http://localhost.*",
-  "https://github\\.com/darshi1337/apogee/(issues|pull)/.*",
+  "https://github\\.com/gaurang-bhavsar/apogee-web/(issues|pull)/.*",
 ]
 
 exclude_path = [

@@ -1,5 +1,11 @@
 # Apogee Privacy and Security Architecture
 
+## Reading Studio
+
+Pasted text, PDF contents and questions stay in the browser. The local model downloads from Hugging Face on first use. Article URLs go to the app server to fetch the article. If configured, **Explain with Groq** sends fixed excerpts of the public example paper from the server to Groq. No personal documents are included in that request.
+
+## Browser extension
+
 Apogee uses local generation by default: page content, summaries, and answers stay on your device through WebGPU, WebAssembly, or local loopback to Ollama or llama.cpp (`http://127.0.0.1`). If you separately enable and explicitly select remote generation, the selected provider receives your input and returns the generated response.
 
 The details below state which network requests happen and what stays on disk. B2 supports optional remote catalogs, explicit Summary and Ask, and separately authorized background and selected-tab summaries. Catalog access and generation require separate consent. There is no automatic remote selection or fallback.

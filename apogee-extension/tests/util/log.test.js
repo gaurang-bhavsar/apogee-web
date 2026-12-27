@@ -78,7 +78,7 @@ test("sanitizeLogMessage redacts user credentials in URLs", () => {
 });
 
 test("sanitizeLogMessage redacts file, data, and blob URLs", () => {
-  const fileInput = "Failed to load file:///C:/Users/Darshi/secret.pdf";
+  const fileInput = "Failed to load file:///C:/Users/Example/secret.pdf";
   assert.strictEqual(
     sanitizeLogMessage(fileInput),
     "Failed to load file://[redacted-file-url]",

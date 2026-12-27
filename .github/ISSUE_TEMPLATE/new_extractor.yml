@@ -52,7 +52,7 @@ body:
     attributes:
       label: Is the content in the DOM, or in an API?
       description: |
-        Both patterns already exist to copy from. See [hackernews.js](https://github.com/darshi1337/apogee/blob/main/apogee-extension/content/extractors/hackernews.js) for server-rendered DOM and [reddit.js](https://github.com/darshi1337/apogee/blob/main/apogee-extension/content/extractors/reddit.js) for same-origin JSON. If the site has a comment tree, [thread.js](https://github.com/darshi1337/apogee/blob/main/apogee-extension/content/extractors/thread.js) gives you the reply hierarchy, path notation, and selection for free.
+        Both patterns already exist to copy from. See [hackernews.js](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/content/extractors/hackernews.js) for server-rendered DOM and [reddit.js](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/content/extractors/reddit.js) for same-origin JSON. If the site has a comment tree, [thread.js](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/content/extractors/thread.js) gives you the reply hierarchy, path notation, and selection for free.
       options:
         - Server-rendered DOM
         - Same-origin JSON API
@@ -77,7 +77,7 @@ body:
       options:
         - label: Extractor added under `content/extractors/`, registered in `content/content.js` and in the injection list in `lib/extract/pageExtraction.js`
         - label: Returns `null` for the pages listed above
-        - label: A test under `tests/extractors/` with a trimmed, scrubbed HTML fixture. See [tests/extractors/README.md](https://github.com/darshi1337/apogee/blob/main/apogee-extension/tests/extractors/README.md). This part needs no browser or model download
+        - label: A test under `tests/extractors/` with a trimmed, scrubbed HTML fixture. See [tests/extractors/README.md](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/tests/extractors/README.md). This part needs no browser or model download
         - label: "`npm run format:check`, `npm run lint`, `npm test`, `npm run build` all pass"
         - label: From the repo root, `npm run check:consistency` passes
         - label: No new host permission. If the site needs one, say so in the PR. That means updating the manifest, README, PRIVACY.md and docs/STORE-LISTING.md together

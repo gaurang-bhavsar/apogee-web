@@ -7,6 +7,12 @@
     "node": ">=24"
   },
   "scripts": {
+    "prestart": "node scripts/ensure-web.mjs",
+    "start": "npm start --prefix site",
+    "pretest:web": "node scripts/ensure-web.mjs",
+    "test:web": "npm test --prefix site",
+    "prebuild:web": "node scripts/ensure-web.mjs",
+    "build:web": "npm run build --prefix site",
     "install:extension": "npm install --prefix apogee-extension",
     "build": "npm run build --prefix apogee-extension",
     "test": "npm test --prefix apogee-extension",

@@ -6,7 +6,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Start by using it
 
-Install the extension and use it for real work before you change code. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) to learn how the four contexts fit together. Write down what breaks, what confuses you, and what feels slow. Then look at the [`help wanted`](https://github.com/darshi1337/apogee/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) and [`good first issue`][gfi] lists. Reported bugs land there with the files they touch and what done means, so you can go from a bug report to your first fix.
+Install the extension and use it for real work before you change code. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) to learn how the four contexts fit together. Write down what breaks, what confuses you, and what feels slow. Then look at the [`help wanted`](https://github.com/gaurang-bhavsar/apogee-web/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) and [`good first issue`][gfi] lists. Reported bugs land there with the files they touch and what done means, so you can go from a bug report to your first fix.
 
 ## Your first contribution
 
@@ -38,8 +38,8 @@ If nothing on the list fits, open an issue. Say what you want to change before y
 
 Stuck halfway? Open a draft PR and ask. A half-finished branch with a clear question is easier to help with than a stalled one.
 
-[gfi]: https://github.com/darshi1337/apogee/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
-[fto]: https://github.com/darshi1337/apogee/issues?q=is%3Aissue+is%3Aopen+label%3Afirst-timers-only
+[gfi]: https://github.com/gaurang-bhavsar/apogee-web/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+[fto]: https://github.com/gaurang-bhavsar/apogee-web/issues?q=is%3Aissue+is%3Aopen+label%3Afirst-timers-only
 
 ## Getting set up
 
@@ -162,5 +162,3 @@ Roles build on trust and a record of good work. There is no fixed count and no a
 Review the change, not the person. Say what blocks a merge and what is only a suggestion. If you cannot review a patch fairly, step back and let another reviewer take it.
 
 Release work follows [docs/RELEASE.md](docs/RELEASE.md): a release candidate is packaged and tested before the release PR merges, and store uploads use the artifacts attached to the GitHub Release.
-
-Current maintainer: [@darshi1337](https://github.com/darshi1337).

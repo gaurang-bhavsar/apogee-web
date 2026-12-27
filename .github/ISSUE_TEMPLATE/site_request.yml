@@ -35,7 +35,7 @@ body:
       description: |
         If you can, save the page HTML and attach it here after you create the issue. Strip anything private first. Fixtures let a contributor build and test an extractor with plain Node, no browser needed.
 
-        See [tests/extractors/README.md](https://github.com/darshi1337/apogee/blob/main/apogee-extension/tests/extractors/README.md) for the harness.
+        See [tests/extractors/README.md](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/tests/extractors/README.md) for the harness.
     validations:
       required: false
 
@@ -43,7 +43,7 @@ body:
     id: willing
     attributes:
       label: Willing to build it?
-      description: Extractors are the most self-contained work in this repo. If you want to write one, say so and a maintainer will point at the closest example to copy. See [hackernews.js](https://github.com/darshi1337/apogee/blob/main/apogee-extension/content/extractors/hackernews.js) and [reddit.js](https://github.com/darshi1337/apogee/blob/main/apogee-extension/content/extractors/reddit.js) for good starting points.
+      description: Extractors are the most self-contained work in this repo. If you want to write one, say so and a maintainer will point at the closest example to copy. See [hackernews.js](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/content/extractors/hackernews.js) and [reddit.js](https://github.com/gaurang-bhavsar/apogee-web/blob/main/apogee-extension/content/extractors/reddit.js) for good starting points.
       options:
         - Yes, I want to write it
         - Yes, with guidance

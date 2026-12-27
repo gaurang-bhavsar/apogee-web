@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+.theme-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+:root:not([data-theme="dark"]) .sun,
+[data-theme="dark"] .moon {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle svg {
+    transition: transform 0.32s ease-out;
+  }
+  .theme-toggle:hover svg {
+    transform: rotate(20deg);
+  }
+}

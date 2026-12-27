@@ -39,7 +39,7 @@ body:
     id: willing
     attributes:
       label: Willing to build it?
-      description: If yes, a maintainer will scope it with you and point at the files involved. See [CONTRIBUTING.md](https://github.com/darshi1337/apogee/blob/main/CONTRIBUTING.md) for the workflow.
+      description: If yes, a maintainer will scope it with you and point at the files involved. See [CONTRIBUTING.md](https://github.com/gaurang-bhavsar/apogee-web/blob/main/CONTRIBUTING.md) for the workflow.
       options:
         - Yes, I want to write the patch
         - Yes, with guidance
