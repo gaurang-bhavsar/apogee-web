@@ -24,19 +24,92 @@ try {
 
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto(host);
+  assert.equal(
+    (await page.request.get(host + "/extension.html")).status(),
+    404,
+  );
   const toggle = page.locator(".theme-toggle");
   assert.equal(await toggle.getAttribute("aria-pressed"), "true");
   await toggle.press("Enter");
   await page.reload();
   assert.equal(await toggle.getAttribute("aria-pressed"), "false");
+  const ticket = page.locator(".slip");
+  const serial = page.locator("#serial");
+  for (const [selector, number] of [
+    [".print", "02"],
+    [".again", "03"],
+    [".slip", "01"],
+  ]) {
+    await page.locator(selector).press("Enter");
+    assert.equal(await serial.textContent(), number + " / 03");
+  }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const sun = page.locator(".setting-sun");
+  const initialSun = await sun.boundingBox();
+  await page.mouse.move(100, 200);
+  await page.waitForFunction(
+    (x) =>
+      document.querySelector(".setting-sun").getBoundingClientRect().x < x - 20,
+    initialSun.x,
+  );
+  assert(
+    await page.evaluate(() => {
+      function center(selector) {
+        const bounds = document.querySelector(selector).getBoundingClientRect();
+        return bounds.x + bounds.width / 2;
+      }
+      return Math.abs(center(".setting-sun") - center(".reflection")) < 1;
+    }),
+  );
+  const box = await ticket.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 70, {
+    steps: 8,
+  });
+  await page.mouse.up();
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#serial").textContent === "02 / 03" &&
+      !document.querySelector(".press.busy"),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(
+    (x) =>
+      Math.abs(
+        document.querySelector(".setting-sun").getBoundingClientRect().x - x,
+      ) < 1,
+    initialSun.x,
+  );
+  const guides = page.locator(".shelf summary");
+  assert.equal(await guides.count(), 5);
+  for (const spine of await guides.all()) {
+    await spine.press("Enter");
+    assert(await page.locator("dialog").isVisible());
+    assert.equal(await page.innerText("#guide-title"), await spine.innerText());
+    await page.keyboard.press("Escape");
+    assert(await spine.evaluate((el) => document.activeElement === el));
+  }
+  await page.locator(".launch").press("Enter");
+  await page.waitForURL(host + "/studio.html");
+  await page.locator("#points li").first().waitFor();
   for (const path of [
-    "/extension.html",
+    "/index.html",
     "/docs/",
     "/changelog.html",
     "/404.html",
     "/",
+    "/studio.html",
   ]) {
     await page.goto(host + path);
+    assert.equal(
+      await page
+        .locator(
+          'a[href*="extension.html"],a[href*="addons.mozilla.org"],a[href*="chromewebstore.google.com"]',
+        )
+        .count(),
+      0,
+    );
     assert.equal(await toggle.getAttribute("aria-pressed"), "false");
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
@@ -54,6 +127,28 @@ try {
     }
   }
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const [figure, number] of [
+    [1, 2],
+    [2, 3],
+    [4, 6],
+  ]) {
+    await page.press("#expand-figure", "Enter");
+    await page.locator("#large-figure").evaluate((img) => img.decode());
+    assert.equal(await page.innerText("#figure-title"), "Figure " + figure);
+    assert(
+      (await page.getAttribute("#figure-page", "href")).endsWith(
+        "#page=" + number,
+      ),
+    );
+    await page.keyboard.press("Escape");
+    await page.click("#next-figure");
+  }
+  assert.match(await page.innerText("#figure-label"), /Fig. 1 /);
+  for (const mode of ["text", "url", "pdf"]) {
+    await page.click("[data-tab=" + mode + "]");
+    assert(await page.isHidden("#figure-preview"));
+  }
+  await page.click("#sample");
   async function checkComparison() {
     await page.click("#compare");
     const kept = await page.locator("#changes mark").allTextContents();
@@ -66,7 +161,38 @@ try {
       kept.map((line) => line.trim()),
       points,
     );
+    assert.deepEqual(
+      await page.locator("#matches button span").allTextContents(),
+      points,
+    );
+    assert(
+      await page.evaluate(() =>
+        ["diff", "changes", "matches"].every((id) => {
+          const el = document.getElementById(id);
+          return el.scrollWidth <= el.clientWidth;
+        }),
+      ),
+    );
+    if (points.length > 1) {
+      await page.keyboard.press("ArrowLeft");
+      assert.equal(
+        await page.textContent("#changes .active mark"),
+        points.at(-1),
+      );
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await page.textContent("#changes .active mark"), points[0]);
+      await page.locator("#matches button").last().press("Enter");
+      assert.equal(
+        await page.textContent("#changes .active mark"),
+        points.at(-1),
+      );
+    }
     await page.check("#hide-cuts");
+    await page.locator("#changes .kept button").first().press("Enter");
+    assert.equal(
+      await page.textContent("#matches [aria-pressed=true] span"),
+      points[0],
+    );
     assert.equal(await page.locator("#changes del:visible").count(), 0);
     await page.keyboard.press("Escape");
     assert.equal(await page.isVisible("#diff"), false);

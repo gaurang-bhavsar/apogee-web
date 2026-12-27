@@ -1,346 +1,322 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Browser extension | Apogee Web</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apogee Web · Summarize articles and PDFs</title>
     <meta
       name="description"
-      content="apogee is a private, offline-first browser extension that summarizes articles, videos, and PDFs entirely on your device using WebGPU, WebAssembly, or your own local Ollama."
+      content="Summarize articles, PDFs and notes, compare the original and ask questions with on-device AI."
     />
     <link rel="icon" href="assets/apogee-web.svg" />
     <script src="theme.js"></script>
     <link rel="stylesheet" href="theme.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="home.js"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <main id="top" class="frame">
-      <header class="nav">
-        <div class="wrap nav-inner">
-          <a class="brand" href="./">
-            <img src="assets/apogee-web.svg" alt="" />
-            apogee web
-          </a>
-          <nav class="nav-links" aria-label="Primary">
-            <a href="#why">Why apogee</a>
-            <a href="#features">Features</a>
-            <a href="docs/index.html">Docs</a>
-            <a href="changelog.html">Changelog</a>
-            <a
-              href="https://github.com/gaurang-bhavsar/apogee-web"
-              target="_blank"
-              rel="noopener"
-              >GitHub</a
-            >
-          </nav>
-          <button
-            hidden
-            type="button"
-            class="theme-toggle"
-            aria-label="Dark mode"
-          ></button>
-        </div>
-      </header>
 
-      <section class="hero" id="content">
-        <div class="wrap hero-grid">
-          <div class="hero-head">
-            <h1>Summarize <em>anything.</em><br />On your own machine.</h1>
-          </div>
-          <div class="hero-side">
-            <p class="lead">
-              apogee is a browser extension that summarizes articles, videos,
-              PDFs, and long email threads entirely on your device. The model
-              runs locally, so nothing you read is uploaded, logged, or used for
-              training.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="ghlink"
-                href="https://github.com/gaurang-bhavsar/apogee-web"
-                target="_blank"
-                rel="noopener"
-              >
-                <span class="ico ico-github" aria-hidden="true"></span>
-                Source-available, MITNC-1.0
-              </a>
-              <div class="hero-btns">
-                <a
-                  class="btn btn-fill"
-                  href="https://addons.mozilla.org/en-US/firefox/addon/apogeeext/"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Add to Firefox
-                  <span class="arw" aria-hidden="true">&#8599;</span>
-                </a>
-                <a
-                  class="btn btn-out"
-                  href="https://chromewebstore.google.com/detail/apogee/pgemlpomhkdcjjjcpnjlebalnfglomog"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Add to Chrome
-                  <span class="arw" aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="scene">
-            <img class="sky" src="assets/sky.svg" alt="" />
+    <header class="wrap">
+      <a class="brand" href="./"
+        ><img src="assets/apogee-web.svg" alt="" width="38" height="38" />apogee
+        web</a
+      >
+      <nav aria-label="Main">
+        <a href="#features">Features</a><a href="#guides">Guides</a
+        ><a
+          href="https://github.com/gaurang-bhavsar/apogee-web"
+          aria-label="GitHub"
+          >GitHub ↗</a
+        >
+      </nav>
+      <button hidden class="theme-toggle" aria-label="Dark mode"></button>
+    </header>
+    <main id="content">
+      <div class="intro wrap">
+        <div class="evening" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="stars"></div>
+          <div class="setting-sun"></div>
+          <svg class="peaks" viewBox="0 0 1600 240" preserveAspectRatio="none">
+            <path
+              fill="var(--far)"
+              opacity=".55"
+              d="M0 55 116 85 175 71 341 123 440 105 549 143 659 124 702 140 823 158 935 136 1040 146 1124 129 1200 140 1360 86 1408 96 1550 66 1600 75V240H0Z"
+            />
+            <path
+              fill="var(--far)"
+              d="M0 84 85 49 144 83 200 99 233 96 375 133 412 129 470 150 561 141 665 170 806 169 996 152 1070 159 1190 140 1238 131 1292 137 1400 98 1454 88 1500 60 1600 34V240H0Z"
+            />
+            <path
+              fill="var(--near)"
+              opacity=".76"
+              d="M0 80 130 109 176 98 290 142 335 139 440 155 542 162 636 175 814 182 943 167 1110 171 1212 156 1321 148 1380 122 1410 115 1468 88 1600 70V240H0Z"
+            />
+          </svg>
+          <svg class="valley" viewBox="0 0 1600 240" preserveAspectRatio="none">
+            <defs>
+              <path
+                id="fir"
+                d="M0 0-5 21-2 19-9 34-4 31-12 48-6 45-15 61-2 58V68H2V58L15 61 6 45 12 48 4 31 9 34 2 19 5 21Z"
+              />
+              <g id="grove">
+                <use href="#fir" transform="translate(0 8) scale(.95)" />
+                <use href="#fir" transform="translate(16 32) scale(.61)" />
+                <use href="#fir" transform="translate(31 3) scale(1.1)" />
+                <use href="#fir" transform="translate(49 22) scale(.8)" />
+                <use href="#fir" transform="translate(63 37) scale(.54)" />
+                <use href="#fir" transform="translate(75 29) scale(.74)" />
+              </g>
+            </defs>
+            <g id="shore" fill="var(--near)">
+              <path
+                d="M0 66 Q200 144 281 148 T518 185 Q681 211 788 199 T964 182 Q1022 186 1110 178 T1393 140 L1600 77V240H0Z"
+              />
+              <use
+                href="#grove"
+                transform="translate(53 11) rotate(19) scale(1.5)"
+              />
+              <use href="#grove" transform="translate(135 62) rotate(12)" />
+              <use href="#grove" transform="translate(211 105) scale(.62)" />
+              <use href="#grove" transform="translate(305 119) scale(.53)" />
+              <use href="#grove" transform="translate(468 150) scale(.5)" />
+              <use href="#grove" transform="translate(1320 120) scale(.5)" />
+              <use href="#grove" transform="translate(1450 68) scale(.85)" />
+              <use href="#grove" transform="translate(1518 15) scale(1.5)" />
+              <g transform="translate(370 128)">
+                <path d="M0 45V14L17 0H55L70 15V45Z M47 4V-6H53V5" />
+                <path
+                  fill="#ffe29a"
+                  d="M12 19h8v9h-8zM36 19h6v9h-6zM49 19h6v9h-6z"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pitch">
+          <h1>Long reads.<br /><em>Short version.</em></h1>
+          <p>
+            Turn articles, PDFs and notes into a summary you can trace back to
+            the source.
+          </p>
+          <a class="launch" href="studio.html"
+            >Open summarizer <span aria-hidden="true">↗</span></a
+          >
+        </div>
+
+        <div class="demo">
+          <div class="press">
+            <img
+              src="assets/press.svg"
+              alt=""
+              width="500"
+              height="300"
+              draggable="false"
+            />
+            <span class="eyes"></span>
             <button
-              class="flight"
-              aria-label="Spin satellite"
-              type="button"
-              disabled
-            >
-              <img src="assets/satellite.svg" alt="" draggable="false" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section id="why" class="band">
-        <div class="wrap why-grid">
-          <h2 class="why-h">Why apogee?</h2>
-          <p class="why-p">
-            Most summarizers quietly ship every page you visit to a server you
-            cannot see. apogee takes the opposite path: the model runs on your
-            own hardware, there is no backend to trust, and it keeps working
-            with the network off.
-          </p>
-          <p class="why-lede">
-            Whether it is a long read, a two-hour video, a pull request, a
-            comment thread, or an inbox you have been avoiding, apogee reads it
-            locally and hands you the gist.
-          </p>
-        </div>
-
-        <div class="wrap">
-          <ul class="stack">
-            <li class="tile">
-              <img src="assets/icons/youtube.svg" alt="YouTube" />
-            </li>
-            <li class="tile">
-              <img src="assets/icons/gmail.svg" alt="Gmail" />
-            </li>
-            <li class="tile">
-              <img src="assets/icons/hacker-news.svg" alt="Hacker News" />
-            </li>
-            <li class="tile">
-              <img src="assets/icons/bilibili.svg" alt="Bilibili" />
-            </li>
-            <li class="tile">
-              <img src="assets/icons/github.svg" alt="GitHub" />
-            </li>
-            <li class="tile">
-              <img src="assets/icons/reddit.svg" alt="Reddit" />
-            </li>
-            <li class="tile branch">
-              <img src="assets/icons/wikipedia.svg" alt="Wikipedia" />
-            </li>
-            <li class="tile is-more branch">more<br />to come.</li>
-            <li class="tile is-more">and any<br />page you open.</li>
-          </ul>
-          <p class="src-note">
-            Plus PDFs, Substack, arXiv, and any ordinary web article.
-          </p>
-        </div>
-      </section>
-
-      <section id="features" class="fcards" aria-label="Features">
-        <div class="wrap fcards-inner">
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-1-any-page.svg" alt="" />
-            <div class="fcard-title">
-              <h3>One Click,<br />Any Page</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                Summarize with a keyboard shortcut or a right-click. No copy and
-                paste, no switching tabs, no popup to babysit.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-2-hardware.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Your Hardware,<br />Your Choice</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                WebGPU on Chromium, WebAssembly on Firefox, or point apogee at
-                your own local Ollama for larger models.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-3-private.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Nothing Leaves<br />Your Machine</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                No backend, no API keys, no accounts, and zero telemetry. Every
-                model and WASM binary ships inside the package.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-4-grounded.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Answers Grounded<br />in the Page</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                On-device embeddings let you ask questions and jump straight to
-                the exact passage each answer came from.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-5-video.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Videos, Down<br />to the Minute</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                Clickable timestamps that seek the video straight to each
-                moment, following its own chapters and skipping sponsor reads.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-6-language.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Read It in<br />Your Language</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                Summarize in the language you prefer, with an optional on-device
-                Opus-MT model for stronger translations.
-              </p>
-            </div>
-          </article>
-
-          <article class="fcard">
-            <img class="fcard-ill" src="assets/card-7-shape.svg" alt="" />
-            <div class="fcard-title">
-              <h3>Shaped to<br />Your Taste</h3>
-            </div>
-            <div class="fcard-desc">
-              <p>
-                Bullet points, short sentences, or paragraphs, plus standing
-                instructions applied to every answer you ask for.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="cta">
-        <div class="wrap cta-grid">
-          <h2 class="cta-h">Get Started with apogee</h2>
-          <p class="cta-p">Install it, open any page, and press Alt+Shift+U.</p>
-          <a
-            class="btn btn-fill cta-b1"
-            href="https://addons.mozilla.org/en-US/firefox/addon/apogeeext/"
-            target="_blank"
-            rel="noopener"
-          >
-            Add to Firefox <span class="arw" aria-hidden="true">&#8599;</span>
-          </a>
-          <a
-            class="btn btn-out cta-b2"
-            href="https://chromewebstore.google.com/detail/apogee/pgemlpomhkdcjjjcpnjlebalnfglomog"
-            target="_blank"
-            rel="noopener"
-          >
-            Add to Chrome <span class="arw" aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
-      </section>
-
-      <footer class="foot">
-        <div class="wrap foot-grid">
-          <div class="fcol">
-            <h3>Install</h3>
-            <a
-              href="https://addons.mozilla.org/en-US/firefox/addon/apogeeext/"
-              target="_blank"
-              rel="noopener"
-              >Firefox Add-ons</a
-            >
-            <a
-              href="https://chromewebstore.google.com/detail/apogee/pgemlpomhkdcjjjcpnjlebalnfglomog"
-              target="_blank"
-              rel="noopener"
-              >Chrome Web Store</a
-            >
-          </div>
-          <div class="fcol">
-            <h3>Learn</h3>
-            <a href="#why">Why apogee</a>
-            <a href="#features">Features</a>
-            <a href="docs/index.html">Docs</a>
-            <a href="changelog.html">Changelog</a>
-          </div>
-          <div class="fcol">
-            <h3>Source</h3>
-            <a
-              href="https://github.com/gaurang-bhavsar/apogee-web"
-              target="_blank"
-              rel="noopener"
-              >GitHub</a
-            >
-            <a
-              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/PRIVACY.md"
-              target="_blank"
-              rel="noopener"
-              >Privacy notice</a
-            >
-            <a
-              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/CONTRIBUTING.md"
-              target="_blank"
-              rel="noopener"
-              >Contributing</a
-            >
-            <a
-              href="https://github.com/gaurang-bhavsar/apogee-web/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener"
-              >MITNC-1.0 License</a
-            >
-          </div>
-          <div class="fcol">
-            <h3>GitHub</h3>
-            <div class="fsocial">
-              <a
-                href="https://github.com/gaurang-bhavsar/apogee-web"
-                target="_blank"
-                rel="noopener"
-                aria-label="Apogee Web on GitHub"
+              class="print"
+              aria-label="Print another finding"
+              title="Print another finding"
+            ></button>
+            <div class="feed">
+              <button
+                class="slip"
+                aria-label="Pull ticket to print another finding"
+                aria-describedby="finding"
               >
-                <span class="ico ico-github" aria-hidden="true"></span>
-              </a>
+                <span class="ticket-head"
+                  >GW150914 <span id="serial">01 / 03</span></span
+                >
+                <span id="finding" aria-live="polite"
+                  >Two black holes merged. Their ripples in space reached Earth
+                  1.3 billion years later.</span
+                >
+                <span class="barcode"></span>
+              </button>
             </div>
           </div>
+          <span class="hint">Pull the paper or </span
+          ><button class="again">
+            print another <span aria-hidden="true">↻</span>
+          </button>
         </div>
-
-        <div class="wrap foot-legal">
-          <p>Apogee Web · MITNC-1.0 License</p>
-          <p>This page sets no cookies and loads no analytics.</p>
+      </div>
+      <div class="library wrap">
+        <div class="lake" aria-hidden="true">
+          <svg class="mirror" viewBox="0 0 1600 240" preserveAspectRatio="none">
+            <use href="#shore" transform="translate(0 480) scale(1 -1.2)" />
+          </svg>
+          <div class="reflection"></div>
+          <svg
+            class="ripples"
+            viewBox="0 0 1440 180"
+            preserveAspectRatio="none"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+          >
+            <path
+              d="M0 13h133m42 4h70m50 8h76m36-16h115m16 2h201m41 7h94m160-8h140m77 7h78m51-4h98M48 50h168m93-12h52m146 3h74m13 6h117m46-14h101m157 16h51m54 2h107m105-13h117"
+            />
+            <path
+              stroke-width="3"
+              d="M0 23h99m38 9h54m50-8h40m204-9h23m37 13h98m34 1h64m105-16h77m178 20h95m52-8h136M14 87h62m145 6h92m780-20h100m132 17h74M14 146h129m1204-14h93"
+            />
+          </svg>
         </div>
-
-        <div class="wrap foot-mark" aria-hidden="true">apogee web</div>
-      </footer>
+        <section id="features">
+          <h2>Inside the studio</h2>
+          <ul>
+            <li>
+              <img
+                width="76"
+                height="76"
+                alt=""
+                src="assets/card-7-shape.svg"
+              />
+              <div>
+                <h3>Set the length</h3>
+                <p>Short, standard or detailed summaries.</p>
+              </div>
+            </li>
+            <li>
+              <img
+                width="76"
+                height="76"
+                alt=""
+                src="assets/card-1-any-page.svg"
+              />
+              <div>
+                <h3>Compare</h3>
+                <p>See what stayed and what got cut.</p>
+              </div>
+            </li>
+            <li>
+              <img
+                width="76"
+                height="76"
+                alt=""
+                src="assets/card-4-grounded.svg"
+              />
+              <div>
+                <h3>Ask the source</h3>
+                <p>Get answers with direct quotes.</p>
+              </div>
+            </li>
+            <li>
+              <img
+                width="76"
+                height="76"
+                alt=""
+                src="assets/card-5-video.svg"
+              />
+              <div>
+                <h3>Listen along</h3>
+                <p>Hear your summary at your own pace.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section id="guides">
+          <h2>Field guides</h2>
+          <div class="shelf">
+            <details>
+              <summary>Getting started</summary>
+              <article>
+                <h3>Getting started</h3>
+                <p>
+                  Open the summarizer to try a paper about colliding black
+                  holes. Select a graph to enlarge it, or choose
+                  <b>Analyze with local AI</b> to rank the excerpts.
+                </p>
+                <p>
+                  For your own work, paste text, enter a public HTTPS link or
+                  upload a PDF. Choose a length and select <b>Summarize</b>.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>PDFs &amp; links</summary>
+              <article>
+                <h3>PDFs &amp; links</h3>
+                <p>
+                  Use an unlocked PDF with selectable text, up to 15 MB and 100
+                  pages. Scanned pages need text recognition first.
+                </p>
+                <p>
+                  Paywalls and some interactive sites can block the reader.
+                  Paste a section instead. Each source can contain up to 120,000
+                  characters and 1,000 sentences.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>Compare</summary>
+              <article>
+                <h3>Compare</h3>
+                <p>
+                  Open <b>Compare</b> to see the original and the summary
+                  together. Green checks mark retained sentences. Red minus
+                  signs mark cuts.
+                </p>
+                <p>
+                  Choose a point to locate its source. Use the left and right
+                  arrow keys to step through matches, or turn on
+                  <b>Kept only</b> to focus on the quoted passages.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>Ask &amp; listen</summary>
+              <article>
+                <h3>Ask &amp; listen</h3>
+                <p>
+                  Ask a specific question below the summary. The studio finds
+                  relevant quotes. Follow the numbered citations to check their
+                  context.
+                </p>
+                <p>
+                  Press play to hear the summary. Drag across the waveform to
+                  skip ahead, or tap the speed to change the pace. A local
+                  speech voice must be installed.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>Privacy</summary>
+              <article>
+                <h3>Privacy</h3>
+                <p>
+                  PDFs, pasted text and questions are processed on your device.
+                  The first analysis downloads an AI model. You can use keyword
+                  ranking while it loads.
+                </p>
+                <p>
+                  Article links go to the server or directly to Wikipedia. The
+                  optional Groq explanation uses fixed excerpts from the public
+                  example paper.
+                </p>
+              </article>
+            </details>
+          </div>
+          <dialog aria-labelledby="guide-title">
+            <button aria-label="Close guide" autofocus>×</button>
+            <div id="guide-content"></div>
+            <a href="studio.html">Open summarizer ↗</a>
+          </dialog>
+        </section>
+      </div>
     </main>
-    <script src="app.js" defer></script>
+    <footer class="wrap">
+      <a class="brand" href="./"
+        ><img width="27" height="27" src="assets/apogee-web.svg" alt="" />apogee
+        web</a
+      ><a href="changelog.html">Changelog</a
+      ><a href="https://github.com/gaurang-bhavsar/apogee-web">GitHub ↗</a>
+    </footer>
   </body>
 </html>

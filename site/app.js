@@ -23,51 +23,6 @@ if (search) {
   filterGuides();
 }
 
-const flight = document.querySelector(".flight");
-if (flight) {
-  const scene = flight.parentElement;
-  const satellite = flight.querySelector("img");
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  let spin, frame;
-  function syncMotion() {
-    flight.disabled = !motion.matches;
-    cancelAnimationFrame(frame);
-    spin?.cancel();
-    flight.style.transform = "";
-  }
-  syncMotion();
-  motion.addEventListener("change", syncMotion);
-  scene.onpointermove = (event) => {
-    if (flight.disabled || event.pointerType === "touch") return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const box = scene.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      flight.style.transform = `translate(${x * 16}%,${y * 16}%) rotate(${x * 14}deg)`;
-    });
-  };
-  scene.onpointerleave = scene.onpointercancel = () => {
-    cancelAnimationFrame(frame);
-    flight.style.transform = "";
-  };
-  flight.onclick = () => {
-    spin?.cancel();
-    spin = satellite.animate(
-      [
-        { transform: "rotate(0deg)" },
-        {
-          transform: "rotate(-15deg) scale(.8)",
-          offset: 0.18,
-          easing: "cubic-bezier(.22,.75,.25,1.16)",
-        },
-        { transform: "rotate(360deg)" },
-      ],
-      1150,
-    );
-  };
-}
-
 // Heights encode the number of entries in each release.
 const index = document.querySelector(".release-index-inner");
 if (index) {

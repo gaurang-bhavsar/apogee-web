@@ -1,10 +1,6 @@
 name: Deploy site to GitHub Pages
 
-# Publishes the site/ marketing site to GitHub Pages on every push to main
-# that touches it or CHANGELOG.md (plus a manual trigger). Almost everything
-# is static; the only build step regenerates site/changelog.html from
-# CHANGELOG.md so the published changelog never lags the canonical file.
-
+# Build the same Reading Studio entry point used by Vercel.
 on:
   push:
     branches: [main]
@@ -48,13 +44,19 @@ jobs:
       - name: Regenerate changelog page
         run: node scripts/build-changelog-page.mjs
 
+      - name: Build Reading Studio
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts
+          npm run build -- --pages
+
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
-      - name: Upload site/ as the Pages artifact
+      - name: Upload site/dist as the Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
-          path: site
+          path: site/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

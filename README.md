@@ -10,7 +10,7 @@ Run this from the repository root with Node.js 24 or newer. The first run instal
 npm start
 ```
 
-Open [the local studio](http://127.0.0.1:4174/). **Another summary** rotates curated excerpts immediately. Choose **Analyze with local AI** for a model-ranked summary, then **Compare** to see what was kept and cut. Try asking “What did the detectors observe?” Choose **Copy** or **Download** to save the summary.
+Browse the field guides on the [homepage](http://127.0.0.1:4174/) or open the [summarizer](http://127.0.0.1:4174/studio.html). **Another summary** rotates curated excerpts immediately. Choose **Analyze with local AI** for a model-ranked summary, then **Compare** to see what was kept and cut. Try asking “What did the detectors observe?” Choose **Copy** or **Download** to save the summary.
 
 - Paste text, enter a public HTTPS article URL, or choose a PDF containing selectable text. The reader accepts 40–120,000 characters and up to 1,000 sentences. PDFs are limited to 15 MB and 100 pages.
 - The browser downloads [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) from Hugging Face on first use. Transformers.js embeds English sentences locally. The app selects central, diverse sentences and finds relevant passages for questions. Answers quote text verbatim and may include irrelevant passages. If the model is unavailable, the interface labels keyword-based results.
@@ -35,7 +35,7 @@ For a real network check, run `npm run test:deployment` from `site` after buildi
 
 ## Deploy the web app
 
-Import this repo in [Vercel](https://vercel.com/new), choose **Other**, select **site** as the root directory, and leave overrides off. The checked-in [configuration](site/vercel.json) installs dependencies, runs `npm run build`, and serves `dist` with a Node function at `/api/article`. No application secrets are required. Static hosting alone cannot import articles. The extension landing page is available at `/extension.html`.
+Import this repo in [Vercel](https://vercel.com/new), choose **Other**, select **site** as the root directory, and leave overrides off. The checked-in [configuration](site/vercel.json) installs dependencies, runs `npm run build`, and serves `dist` with a Node function at `/api/article`. No application secrets are required. Static hosting alone cannot import articles.
 
 ### Optional Groq explanation
 
@@ -56,4 +56,4 @@ Research papers are hard to skim, and a reader needs a way to check what a summa
 
 See the [license and copyright notice](LICENSE) and the [extension guide](EXTENSION.md).
 
-The example uses excerpts from B. P. Abbott et al., [Observation of Gravitational Waves from a Binary Black Hole Merger](https://doi.org/10.1103/PhysRevLett.116.061102), Phys. Rev. Lett. 116, 061102 (2016), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Formatting is normalized and most reference markers are omitted. The preselected highlights rotate locally without loading the model.
+The example uses excerpts and cropped figures 1, 2 and 4 from B. P. Abbott et al., [Observation of Gravitational Waves from a Binary Black Hole Merger](https://doi.org/10.1103/PhysRevLett.116.061102), Phys. Rev. Lett. 116, 061102 (2016), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Formatting is normalized and most reference markers are omitted. The preselected highlights rotate locally without loading the model.

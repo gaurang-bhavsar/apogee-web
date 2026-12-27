@@ -44,6 +44,7 @@ function reset() {
     ($("paste").value.trim().match(/\S+/g)?.length || 0) + " words";
   $("comparison").hidden = $("output").hidden = $("tools").hidden = true;
   $("changes").replaceChildren();
+  $("matches").replaceChildren();
   $("source").closest("details").open = false;
   $("empty").hidden = false;
   $("answers").replaceChildren();
@@ -142,9 +143,9 @@ async function read() {
   const task = pdf.getDocument({
     data: await file.arrayBuffer(),
     isEvalSupported: false,
-    cMapUrl: "/vendor/cmaps/",
-    standardFontDataUrl: "/vendor/standard_fonts/",
-    wasmUrl: "/vendor/wasm/",
+    cMapUrl: "./vendor/cmaps/",
+    standardFontDataUrl: "./vendor/standard_fonts/",
+    wasmUrl: "./vendor/wasm/",
   });
   try {
     const doc = await task.promise.catch((error) => {
@@ -296,20 +297,18 @@ function updateComparison(original, selected) {
     " → " +
     after.toLocaleString("en-US") +
     " words";
-  $("diff-stats").textContent = totals + " · " + shorter;
+  $("diff-stats").textContent = shorter;
+  $("before-count").textContent = before.toLocaleString("en-US") + " words";
+  $("after-count").textContent = after.toLocaleString("en-US") + " words";
+  $("relative-size").style.width = (100 * after) / before + "%";
   if (tab === "paper") status(totals);
   $("kept").textContent = retained.size + " kept";
   $("cut").textContent = original.length - retained.size + " cut";
+  $("diff-kept").textContent = "✓ " + $("kept").textContent;
+  $("diff-cut").textContent = "− " + $("cut").textContent;
   $("savings").textContent = shorter;
-  if ($("changes").childElementCount === original.length) {
-    for (const [index, row] of [...$("changes").children].entries()) {
-      const kept = retained.has(index);
-      if (kept === row.classList.contains("kept")) continue;
-      row.className = kept ? "kept" : "omitted";
-      row.lastElementChild.remove();
-      add(row, kept ? "mark" : "del", original[index]);
-    }
-  } else $("changes").replaceChildren();
+  $("changes").replaceChildren();
+  $("matches").replaceChildren();
   $("map").replaceChildren();
   // Bound the number of bars so long documents still fit small screens.
   const size = Math.ceil(original.length / 72);
@@ -329,16 +328,80 @@ function updateComparison(original, selected) {
     bar.classList.toggle("kept", kept);
   });
 }
+const sourcePane = $("changes"),
+  summaryPane = $("matches"),
+  bridge = $("bridge");
+let activeMatch = 0,
+  matchIndices = [],
+  frame;
+function drawLink() {
+  frame = 0;
+  if (!$("diff").open || activeMatch < 0) return;
+  const source = sourcePane.children[matchIndices[activeMatch]];
+  const target = summaryPane.children[activeMatch];
+  const box = bridge.getBoundingClientRect();
+  if (!box.width) return;
+  const middle = (el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top + rect.height / 2 - box.top;
+  };
+  const y1 = middle(source),
+    y2 = middle(target),
+    w = box.width;
+  bridge.style.visibility =
+    Math.min(y1, y2) < 0 || Math.max(y1, y2) > box.height
+      ? "hidden"
+      : "visible";
+  bridge.firstElementChild.setAttribute(
+    "d",
+    `M0 ${y1} C${w * 0.55} ${y1},${w * 0.45} ${y2},${w} ${y2}`,
+  );
+  bridge.children[1].setAttribute("cy", y1);
+  bridge.children[2].setAttribute("cy", y2);
+  bridge.children[2].setAttribute("cx", w);
+}
+function requestLink() {
+  frame ||= requestAnimationFrame(drawLink);
+}
+for (const pane of [sourcePane, summaryPane])
+  pane.addEventListener("scroll", requestLink);
+new ResizeObserver(requestLink).observe(sourcePane);
+function jumpTo(pane, item, smooth) {
+  const area = pane.getBoundingClientRect(),
+    rect = item.getBoundingClientRect();
+  const margin = Math.max(0, (area.height - rect.height) * 0.32);
+  pane.scrollTo({
+    top: pane.scrollTop + rect.top - area.top - margin,
+    behavior:
+      smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "smooth"
+        : "instant",
+  });
+}
+function selectMatch(n, smooth = true, origin = null) {
+  activeMatch = (n + matchIndices.length) % matchIndices.length;
+  const source = sourcePane.children[matchIndices[activeMatch]];
+  const target = summaryPane.children[activeMatch];
+  sourcePane.querySelector(".active")?.classList.remove("active");
+  source.classList.add("active");
+  for (const item of summaryPane.children)
+    item.setAttribute("aria-pressed", String(item === target));
+  $("match-position").textContent =
+    activeMatch + 1 + " / " + matchIndices.length;
+  if (origin !== sourcePane) jumpTo(sourcePane, source, smooth);
+  if (origin !== summaryPane) jumpTo(summaryPane, target, smooth);
+  requestLink();
+}
 function compare(i) {
-  const container = $("changes");
   $("hide-cuts").checked = false;
   $("diff").querySelector(".credit").hidden = tab !== "paper";
-  if (!container.children.length) {
+  matchIndices = [...retained];
+  if (!sourcePane.children.length) {
     const rows = document.createDocumentFragment();
     passages.forEach((text, index) => {
-      const kept = retained.has(index);
+      const n = matchIndices.indexOf(index);
       const row = add(rows, "div", "");
-      row.className = kept ? "kept" : "omitted";
+      row.className = n < 0 ? "omitted" : "kept";
       row.tabIndex = -1;
       if (tab === "paper") {
         const page = excerpts[index][0];
@@ -347,16 +410,52 @@ function compare(i) {
         link.target = "_blank";
         link.rel = "noopener";
       } else add(row, "span", String(index + 1));
-      add(row, kept ? "mark" : "del", text);
+      if (n < 0) {
+        add(row, "del", text);
+        return;
+      }
+      const quote = add(row, "button", "");
+      quote.title = "Show summary point " + (n + 1);
+      add(quote, "mark", text);
+      quote.onclick = () => selectMatch(n, true, sourcePane);
+      const point = add(summaryPane, "button", "");
+      add(point, "b", String(n + 1).padStart(2, "0"));
+      add(point, "span", text);
+      point.onclick = () => selectMatch(n, true, summaryPane);
     });
-    container.append(rows);
+    sourcePane.append(rows);
   }
   $("diff").showModal();
-  if (i === undefined) container.scrollTop = 0;
-  else container.children[i].focus();
+  const cited = i === undefined ? null : passages.indexOf(lines[i]);
+  const n = matchIndices.indexOf(cited);
+  $("prev-match").disabled = $("next-match").disabled =
+    matchIndices.length === 1;
+  if (cited !== null && n < 0) {
+    // A question can cite a passage that was left out of the summary.
+    activeMatch = -1;
+    sourcePane.querySelector(".active")?.classList.remove("active");
+    for (const item of summaryPane.children)
+      item.setAttribute("aria-pressed", "false");
+    bridge.style.visibility = "hidden";
+    $("match-position").textContent = "Omitted";
+    summaryPane.scrollTop = 0;
+  } else selectMatch(n < 0 ? 0 : n, false);
+  if (cited !== null) {
+    const row = sourcePane.children[cited];
+    row.focus({ preventScroll: true });
+    jumpTo(sourcePane, row, false);
+  }
 }
-$("hide-cuts").onchange = () => {
-  $("changes").scrollTop = 0;
+$("prev-match").onclick = () =>
+  selectMatch(activeMatch < 0 ? -1 : activeMatch - 1);
+$("next-match").onclick = () => selectMatch(activeMatch + 1);
+$("hide-cuts").onchange = () => selectMatch(Math.max(0, activeMatch), false);
+$("diff").onkeydown = (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    $(event.key === "ArrowRight" ? "next-match" : "prev-match").click();
+  }
 };
 $("map").onclick = $("compare").onclick = () => compare();
 $("close").onclick = () => $("diff").close();
@@ -531,3 +630,50 @@ $("download").onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 };
+
+// Cropped figures from GW150914.pdf. Captions are editorial, independent of the rotating quotes.
+const figures = [
+  {
+    number: 1,
+    page: 2,
+    alt: "Hanford and Livingston strain measurements and frequency plots",
+    caption:
+      "Two detectors 3,000 km apart caught the same ripple in space-time.",
+  },
+  {
+    number: 2,
+    page: 3,
+    alt: "Black hole separation, speed and wave amplitude during the merger",
+    caption: "The waves grew stronger as two black holes spiraled into one.",
+  },
+  {
+    number: 4,
+    page: 6,
+    alt: "Two searches comparing the detected event with background noise",
+    caption: "Two searches found the same signal well above the noise.",
+  },
+];
+let figureIndex = 0;
+function showFigure(index) {
+  figureIndex = (index + figures.length) % figures.length;
+  const { number, alt, caption } = figures[figureIndex];
+  $("figure-image").src = "assets/ligo-" + number + ".webp";
+  $("figure-image").alt = alt;
+  $("figure-label").textContent = "Fig. " + number + " · In plain English";
+  $("takeaway").textContent = caption;
+  $("figure-count").textContent = figureIndex + 1 + " / " + figures.length;
+}
+showFigure(0);
+$("next-figure").onclick = () => showFigure(figureIndex + 1);
+$("prev-figure").onclick = () => showFigure(figureIndex - 1);
+$("expand-figure").onclick = () => {
+  const { number, page, alt, caption } = figures[figureIndex];
+  $("figure-title").textContent = "Figure " + number;
+  $("large-figure").src = $("figure-image").src;
+  $("large-figure").alt = alt;
+  $("figure-summary").textContent = caption;
+  $("figure-page").href = $("original").href + "#page=" + page;
+  $("figure-page").textContent = "PDF · Page " + page + " ↗";
+  $("figure-detail").showModal();
+};
+$("close-figure").onclick = () => $("figure-detail").close();

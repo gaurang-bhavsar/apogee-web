@@ -1,11 +1,16 @@
 import {
   cpSync as copy,
   mkdirSync,
+  rmSync,
   readFileSync,
   writeFileSync,
 } from "node:fs";
 mkdirSync("dist/vendor", { recursive: true });
 for (const name of [
+  "index.html",
+  "home.css",
+  "home.js",
+  "studio.html",
   "docs",
   "assets",
   "fonts",
@@ -24,21 +29,13 @@ for (const name of [
   "model.js",
 ])
   copy(name, "dist/" + name, { recursive: true });
-copy("index.html", "dist/extension.html");
-copy("studio.html", "dist/index.html");
-// The static Pages site serves the extension at index.html. The app serves
-// Reading Studio there, so only the extension section links need rewriting.
-for (const path of [
-  "dist/docs/index.html",
-  "dist/changelog.html",
-  "dist/404.html",
-]) {
-  const html = readFileSync(path, "utf8");
+// Remove the retired landing page from existing build directories.
+rmSync("dist/extension.html", { force: true });
+if (!process.argv.includes("--pages")) {
+  const html = readFileSync("dist/404.html", "utf8");
   writeFileSync(
-    path,
-    html
-      .replace('<base href="./" />', '<base href="/" />')
-      .replace(/index\.html#(why|features)"/g, 'extension.html#$1"'),
+    "dist/404.html",
+    html.replace('<base href="./" />', '<base href="/" />'),
   );
 }
 for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"])

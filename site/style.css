@@ -38,9 +38,9 @@
 }
 :root {
   --ink: #211a36;
-  --paper: #f8f7f3;
+  --paper: #faf6ee;
   --violet: #5c37b3;
-  --night: #231940;
+  --night: #172d40;
   --sun: #ffb06d;
   --line: #d6d2df;
   --display: Fraunces, Georgia, serif;
@@ -319,7 +319,7 @@ h3 {
 }
 .fcard:last-child {
   grid-column: 1/-1;
-  background: #d4d2ff;
+  background: #cdeae3;
 }
 .fcard-ill {
   position: absolute;
@@ -340,7 +340,7 @@ h3 {
 }
 .cta,
 .doc-callout {
-  background: #503299;
+  background: #115954;
   color: white;
 }
 .cta {
@@ -358,7 +358,7 @@ h3 {
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 .fcol {
@@ -462,7 +462,7 @@ h3 {
   background: #ffdfc7;
 }
 .doc-card:nth-child(3n) {
-  background: #e0e4ff;
+  background: #d1ede8;
 }
 .doc-card h3 {
   font-size: 32px;
@@ -777,11 +777,11 @@ h3 {
 }
 .books a:nth-child(4) {
   height: 224px;
-  background: #8f84ed;
+  background: #76d2be;
 }
 .books a:nth-child(5) {
   height: 249px;
-  background: #f3c4f2;
+  background: #f5b4bd;
   rotate: -12deg;
   transform-origin: center;
   margin-left: 26px;
@@ -811,7 +811,7 @@ h3 {
   width: 100%;
   height: var(--height);
   min-height: 5px;
-  background: #b9a2ff;
+  background: #6edac9;
   border-radius: 4px 4px 0 0;
 }
 .history a:is(:hover, :focus-visible):before {
@@ -954,11 +954,11 @@ h3 {
   }
 }
 :root[data-theme="light"] :is(.nav, .page-head, .hero, .notfound) {
-  background: #eee9ff;
+  background: #e3eff8;
   color: var(--ink);
 }
 [data-theme="light"] .nav-inner {
-  border-color: #cfc5ec;
+  border-color: #bbcfdc;
 }
 [data-theme="light"]
   :is(
@@ -984,16 +984,16 @@ h3 {
   color: white;
 }
 [data-theme="light"] .history a:before {
-  background: #8160ca;
+  background: #14756e;
 }
 [data-theme="light"] .history a:is(:hover, :focus-visible):before {
   background: #c14519;
 }
 :root[data-theme="dark"] {
-  --paper: #14131e;
+  --paper: #101923;
   --ink: #f4efff;
-  --line: #403a54;
-  --night: #201837;
+  --line: #374657;
+  --night: #172a3d;
   --violet: #c2a6ff;
 }
 [data-theme="dark"] :is(.nav, .hero, .foot, .notfound, .page-head) {
@@ -1014,17 +1014,17 @@ h3 {
     .fcard:nth-child(4n + 3),
     .doc-card:nth-child(3n + 2)
   ) {
-  background: #412933;
+  background: #422d28;
 }
 [data-theme="dark"] :is(.fcard:last-child, .doc-card:nth-child(3n)) {
-  background: #262844;
+  background: #193939;
 }
 [data-theme="dark"] .fcard-ill {
   filter: invert(1);
   mix-blend-mode: screen;
 }
 [data-theme="dark"] .release-index {
-  background: #28223c;
+  background: #1c3042;
 }
 [data-theme="dark"]
   :is(

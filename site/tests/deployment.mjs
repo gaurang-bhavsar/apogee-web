@@ -34,11 +34,12 @@ try {
       failures.push(r.status() + " " + r.url().split("?")[0]);
   });
   for (const path of [
-    "/extension.html",
+    "/index.html",
     "/docs/",
     "/changelog.html",
     "/missing/nested",
     "/",
+    "/studio.html",
   ]) {
     await check(path, async () => {
       const response = await page.goto(path);
@@ -54,6 +55,9 @@ try {
       );
     });
   }
+  await check("retired extension page", async () => {
+    assert.equal((await page.request.get("/extension.html")).status(), 404);
+  });
   await check("Groq configuration", async () => {
     const r = await page.request.get("/api/explain");
     assert.equal(r.status(), 200);
