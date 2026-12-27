@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicAddress, validate } from "../api/article.js";
+import { publicAddress, validate } from "../article-reader.js";
 import { highlights, excerpts } from "../paper.js";
 import { pick, split, segments, prepareSource, summarySize } from "../rank.js";
 

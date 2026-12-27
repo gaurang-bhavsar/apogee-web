@@ -2,7 +2,7 @@
 
 ## Reading Studio
 
-Pasted text, PDF contents and questions stay in the browser. The local model downloads from Hugging Face on first use. Article URLs go to the app server to fetch the article. If configured, **Explain with Groq** sends fixed excerpts of the public example paper from the server to Groq. No personal documents are included in that request.
+Pasted text, PDF contents and questions stay in the browser. The local model downloads from Hugging Face on first use. Read aloud processes sentences locally. Neural voices download model files from Hugging Face and runtime files from jsDelivr. For standard Wikipedia links the browser requests the page title directly from Wikipedia without credentials. Other article links and fallback requests go to the app server. If configured, **Explain with Groq** sends fixed excerpts of the public example paper from the server to Groq. No personal documents are included in that request.
 
 ## Browser extension
 

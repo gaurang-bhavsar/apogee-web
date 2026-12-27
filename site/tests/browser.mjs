@@ -71,6 +71,23 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await page.isVisible("#diff"), false);
   }
+  // Avoid a model download in CI. Exercise playback through the real audio context.
+  await page.route("**/speech-worker.js", (r) =>
+    r.fulfill({
+      contentType: "text/javascript",
+      body: "self.onmessage=({data})=>self.postMessage({audio:new Float32Array(240000),sampling_rate:24000,index:data.index})",
+    }),
+  );
+  await page.press("#read-aloud", "Enter");
+  await page.waitForSelector("#points li.reading");
+  await page.selectOption("#speech-rate", "1.15");
+  await page.waitForSelector("#points li.reading");
+  await page.click("#read-aloud");
+  assert(await page.isHidden("#reader"));
+  await page.click("#read-aloud");
+  await page.click("#go");
+  assert(await page.isHidden("#reader"));
+  assert.equal(await page.locator(".reading").count(), 0);
   const first = await page.innerText("#points");
   assert(first);
   await page.click("#copy");
@@ -183,6 +200,34 @@ try {
   );
   await page.fill("#address", "https://example.com/");
   await rejectSource(/Unable to read/);
+  for (const [code, pattern] of [
+    [500, /reader unavailable/],
+    [413, /too large/],
+    [504, /timed out/],
+    [200, /Invalid article response/],
+  ]) {
+    await page.route(
+      "**/api/article",
+      (route) => route.fulfill({ status: code, json: {} }),
+      { times: 1 },
+    );
+    await rejectSource(pattern);
+  }
+  await page.route(
+    "https://en.wikipedia.org/w/api.php**",
+    (route) => route.abort(),
+    { times: 1 },
+  );
+  await page.route(
+    "**/api/article",
+    (route) => route.fulfill({ json: { text: sample } }),
+    { times: 1 },
+  );
+  await page.fill("#address", "https://en.wikipedia.org/wiki/Nice");
+  await page.press("#address", "Enter");
+  await page.waitForSelector("#output");
+  assert.match(await page.innerText("#points"), /library|families|equipment/i);
+
   await page.click("[data-tab=pdf]");
   await page.setInputFiles("#file", []);
   await rejectSource(/Select a PDF/);
@@ -206,10 +251,36 @@ try {
   await page.route("**/model.js", (r) =>
     r.fulfill({
       contentType: "text/javascript",
-      body: "self.onmessage = () => {}",
+      body: 'self.onmessage = () => self.postMessage({stage:"Loading AI",progress:42})',
     }),
   );
   await page.reload();
+  await page.click("#analyze");
+  await page.waitForFunction(() =>
+    document.querySelector("#analyze").textContent.includes("42%"),
+  );
+  assert.equal(await page.getAttribute("#analyze", "aria-busy"), "true");
+  assert.equal(
+    await page.evaluate(
+      () =>
+        getComputedStyle(document.querySelector("#map"), "::after")
+          .animationName,
+    ),
+    "scan-source",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(
+    await page.evaluate(
+      () =>
+        getComputedStyle(document.querySelector("#analyze"), "::before")
+          .animationName,
+    ),
+    "none",
+  );
+  await page.click("#keywords");
+  await page.waitForSelector("#analyze:enabled");
+  assert.equal(await page.innerText("#analyze"), "Analyze with local AI");
+  assert.match(await page.innerText("#meta"), /Keyword/);
   await page.click("[data-tab=text]");
   await page.fill("#paste", sample);
   await page.click("#go");
